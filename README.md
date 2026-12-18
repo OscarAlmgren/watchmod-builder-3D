@@ -168,5 +168,5 @@ There are no routes, so no SPA fallback is needed.
 
 - `glbUrl` models are not loaded; everything is procedural.
 - Automated tests cover the model, catalogue and resource pool, not the renderer or UI.
-- Verified in headless Chrome only. Firefox, Safari, a physical phone and the 60 fps target are
-  untested.
+- Verified in Chrome only, where it held 60 fps on one Mac with integrated graphics. Firefox, Safari
+  and physical phones are untested.
