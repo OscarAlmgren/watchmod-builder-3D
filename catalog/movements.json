@@ -1,0 +1,516 @@
+[
+  {
+    "id": "mov-nh35",
+    "name": "NH35",
+    "dimensions": {
+      "diameterMm": 27.4,
+      "heightMm": 5.32
+    },
+    "attachPoints": [
+      {
+        "id": "movement",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "functions": [
+      "automatic",
+      "hacking",
+      "handWind",
+      "date"
+    ],
+    "source": "Seiko SKX007 template",
+    "defaultColour": "#aeb3bb",
+    "geometry": {
+      "recipe": "movement",
+      "params": {
+        "style": "plain"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "functions"
+    ]
+  },
+  {
+    "id": "mov-nh35a",
+    "name": "NH35A",
+    "dimensions": {
+      "diameterMm": 27.4,
+      "heightMm": 5.32
+    },
+    "attachPoints": [
+      {
+        "id": "movement",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "functions": [
+      "automatic",
+      "hacking",
+      "handWind",
+      "date"
+    ],
+    "source": null,
+    "defaultColour": "#aeb3bb",
+    "geometry": {
+      "recipe": "movement",
+      "params": {
+        "style": "plain"
+      }
+    }
+  },
+  {
+    "id": "mov-nh36",
+    "name": "NH36",
+    "dimensions": {
+      "diameterMm": 27.4,
+      "heightMm": 5.32
+    },
+    "attachPoints": [
+      {
+        "id": "movement",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "functions": [
+      "automatic",
+      "hacking",
+      "handWind",
+      "date",
+      "day-date"
+    ],
+    "source": "Seiko SRPG31 template",
+    "defaultColour": "#aeb3bb",
+    "geometry": {
+      "recipe": "movement",
+      "params": {
+        "style": "plain"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "functions"
+    ]
+  },
+  {
+    "id": "mov-nh36a",
+    "name": "NH36A",
+    "dimensions": {
+      "diameterMm": 27.4,
+      "heightMm": 5.32
+    },
+    "attachPoints": [
+      {
+        "id": "movement",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "functions": [
+      "automatic",
+      "hacking",
+      "handWind",
+      "date",
+      "day-date"
+    ],
+    "source": null,
+    "defaultColour": "#aeb3bb",
+    "geometry": {
+      "recipe": "movement",
+      "params": {
+        "style": "plain"
+      }
+    }
+  },
+  {
+    "id": "mov-nh37",
+    "name": "NH37",
+    "dimensions": {
+      "diameterMm": 27.4,
+      "heightMm": 5.32
+    },
+    "attachPoints": [
+      {
+        "id": "movement",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "functions": [
+      "automatic",
+      "hacking",
+      "handWind",
+      "24h"
+    ],
+    "source": null,
+    "defaultColour": "#aeb3bb",
+    "geometry": {
+      "recipe": "movement",
+      "params": {
+        "style": "plain"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "functions"
+    ]
+  },
+  {
+    "id": "mov-nh37a",
+    "name": "NH37A",
+    "dimensions": {
+      "diameterMm": 27.4,
+      "heightMm": 5.32
+    },
+    "attachPoints": [
+      {
+        "id": "movement",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "functions": [
+      "automatic",
+      "hacking",
+      "handWind",
+      "24h"
+    ],
+    "source": null,
+    "defaultColour": "#aeb3bb",
+    "geometry": {
+      "recipe": "movement",
+      "params": {
+        "style": "plain"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "functions"
+    ]
+  },
+  {
+    "id": "mov-nh38",
+    "name": "NH38",
+    "dimensions": {
+      "diameterMm": 27.4,
+      "heightMm": 5.32
+    },
+    "attachPoints": [
+      {
+        "id": "movement",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "functions": [
+      "automatic",
+      "hacking",
+      "handWind",
+      "openHeart"
+    ],
+    "source": null,
+    "defaultColour": "#aeb3bb",
+    "geometry": {
+      "recipe": "movement",
+      "params": {
+        "style": "openHeart"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "functions"
+    ]
+  },
+  {
+    "id": "mov-nh38a",
+    "name": "NH38A",
+    "dimensions": {
+      "diameterMm": 27.4,
+      "heightMm": 5.32
+    },
+    "attachPoints": [
+      {
+        "id": "movement",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "functions": [
+      "automatic",
+      "hacking",
+      "handWind",
+      "openHeart"
+    ],
+    "source": null,
+    "defaultColour": "#aeb3bb",
+    "geometry": {
+      "recipe": "movement",
+      "params": {
+        "style": "openHeart"
+      }
+    }
+  },
+  {
+    "id": "mov-nh70",
+    "name": "NH70",
+    "dimensions": {
+      "diameterMm": 27.4,
+      "heightMm": 5.32
+    },
+    "attachPoints": [
+      {
+        "id": "movement",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "functions": [
+      "automatic",
+      "hacking",
+      "handWind",
+      "skeleton"
+    ],
+    "source": null,
+    "defaultColour": "#aeb3bb",
+    "geometry": {
+      "recipe": "movement",
+      "params": {
+        "style": "skeleton"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "functions"
+    ]
+  },
+  {
+    "id": "mov-nh70a",
+    "name": "NH70A",
+    "dimensions": {
+      "diameterMm": 27.4,
+      "heightMm": 5.32
+    },
+    "attachPoints": [
+      {
+        "id": "movement",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "functions": [
+      "automatic",
+      "hacking",
+      "handWind",
+      "skeleton"
+    ],
+    "source": null,
+    "defaultColour": "#aeb3bb",
+    "geometry": {
+      "recipe": "movement",
+      "params": {
+        "style": "skeleton"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "functions"
+    ]
+  },
+  {
+    "id": "mov-nh71",
+    "name": "NH71",
+    "dimensions": {
+      "diameterMm": 27.4,
+      "heightMm": 5.32
+    },
+    "attachPoints": [
+      {
+        "id": "movement",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "functions": [
+      "automatic",
+      "hacking",
+      "handWind",
+      "skeleton"
+    ],
+    "source": null,
+    "defaultColour": "#c7a557",
+    "geometry": {
+      "recipe": "movement",
+      "params": {
+        "style": "skeleton"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "functions"
+    ]
+  },
+  {
+    "id": "mov-nh71a",
+    "name": "NH71A",
+    "dimensions": {
+      "diameterMm": 27.4,
+      "heightMm": 5.32
+    },
+    "attachPoints": [
+      {
+        "id": "movement",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "functions": [
+      "automatic",
+      "hacking",
+      "handWind",
+      "skeleton"
+    ],
+    "source": null,
+    "defaultColour": "#c7a557",
+    "geometry": {
+      "recipe": "movement",
+      "params": {
+        "style": "skeleton"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "functions"
+    ]
+  },
+  {
+    "id": "mov-nh72",
+    "name": "NH72",
+    "dimensions": {
+      "diameterMm": 27.4,
+      "heightMm": 5.32
+    },
+    "attachPoints": [
+      {
+        "id": "movement",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "functions": [
+      "automatic",
+      "hacking",
+      "handWind",
+      "skeleton"
+    ],
+    "source": null,
+    "defaultColour": "#5b5e64",
+    "geometry": {
+      "recipe": "movement",
+      "params": {
+        "style": "skeleton"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "functions"
+    ]
+  },
+  {
+    "id": "mov-nh72a",
+    "name": "NH72A",
+    "dimensions": {
+      "diameterMm": 27.4,
+      "heightMm": 5.32
+    },
+    "attachPoints": [
+      {
+        "id": "movement",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "functions": [
+      "automatic",
+      "hacking",
+      "handWind",
+      "skeleton"
+    ],
+    "source": null,
+    "defaultColour": "#5b5e64",
+    "geometry": {
+      "recipe": "movement",
+      "params": {
+        "style": "skeleton"
+      }
+    }
+  }
+]

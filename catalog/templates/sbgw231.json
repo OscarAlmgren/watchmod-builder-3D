@@ -1,0 +1,191 @@
+{
+  "id": "sbgw231",
+  "name": "Grand Seiko SBGW231",
+  "referenceMovement": "9S64",
+  "metadata": {
+    "waterResistance": "splash-resistant",
+    "magneticResistanceAm": 4800,
+    "weightG": 61,
+    "winding": "automatic"
+  },
+  "placeholder": true,
+  "placeholderFields": [
+    "reference",
+    "case.thicknessMm",
+    "dial.dimensions",
+    "crown.dimensions",
+    "hands.geometry"
+  ],
+  "build": {
+    "schema": "watchmod.build",
+    "version": 1,
+    "mode": "template",
+    "templateId": "sbgw231",
+    "sequence": [
+      {
+        "uid": "e1",
+        "partId": "case-sbgw231",
+        "slot": "case"
+      },
+      {
+        "uid": "e2",
+        "partId": "mov-nh35",
+        "slot": "movement"
+      },
+      {
+        "uid": "e3",
+        "partId": "dial-sbgw231",
+        "slot": "dial"
+      },
+      {
+        "uid": "e4",
+        "partId": "hand-dress-hour",
+        "slot": "hourHand"
+      },
+      {
+        "uid": "e5",
+        "partId": "hand-dress-minute",
+        "slot": "minuteHand"
+      },
+      {
+        "uid": "e6",
+        "partId": "hand-dress-second",
+        "slot": "secondHand"
+      },
+      {
+        "uid": "e7",
+        "partId": "crystal-box-sapphire",
+        "slot": "crystal"
+      },
+      {
+        "uid": "e8",
+        "partId": "crown-plain-dress",
+        "slot": "crown"
+      },
+      {
+        "uid": "e9",
+        "partId": "strap-croc-19",
+        "slot": "strap",
+        "options": {
+          "stitchColour": "#1c1b1d"
+        }
+      }
+    ],
+    "customisation": {
+      "luminous": "lightGreen",
+      "dial": {
+        "fill": {
+          "type": "solid",
+          "colour": "#ece3cc"
+        },
+        "texture": "grain"
+      },
+      "indices": {
+        "defaults": {
+          "shape": "baton",
+          "colour": "#c9ccd2",
+          "heightMm": 0.7,
+          "lume": false
+        },
+        "items": [
+          {
+            "id": "i1",
+            "position": {
+              "kind": "clock",
+              "hour": 1
+            }
+          },
+          {
+            "id": "i2",
+            "position": {
+              "kind": "clock",
+              "hour": 2
+            }
+          },
+          {
+            "id": "i3",
+            "position": {
+              "kind": "clock",
+              "hour": 3
+            }
+          },
+          {
+            "id": "i4",
+            "position": {
+              "kind": "clock",
+              "hour": 4
+            }
+          },
+          {
+            "id": "i5",
+            "position": {
+              "kind": "clock",
+              "hour": 5
+            }
+          },
+          {
+            "id": "i6",
+            "position": {
+              "kind": "clock",
+              "hour": 6
+            }
+          },
+          {
+            "id": "i7",
+            "position": {
+              "kind": "clock",
+              "hour": 7
+            }
+          },
+          {
+            "id": "i8",
+            "position": {
+              "kind": "clock",
+              "hour": 8
+            }
+          },
+          {
+            "id": "i9",
+            "position": {
+              "kind": "clock",
+              "hour": 9
+            }
+          },
+          {
+            "id": "i10",
+            "position": {
+              "kind": "clock",
+              "hour": 10
+            }
+          },
+          {
+            "id": "i11",
+            "position": {
+              "kind": "clock",
+              "hour": 11
+            }
+          },
+          {
+            "id": "i12",
+            "position": {
+              "kind": "clock",
+              "hour": 12
+            }
+          }
+        ]
+      },
+      "texts": [
+        {
+          "id": "t1",
+          "content": "AUTOMATIC",
+          "fontFamily": "Playfair Display",
+          "sizeMm": 1.2,
+          "colour": "#2b2b2b",
+          "xMm": 0,
+          "yMm": -6,
+          "rotationDeg": 0
+        }
+      ]
+    }
+  }
+}

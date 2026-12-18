@@ -41,10 +41,13 @@ export function validateSequence(seq: SequenceEntry[], catalog: Catalog): Violat
       violations.push({ ...at, code: "unknownPart", params: {} });
       return;
     }
+    // A slot rule and a part rule can find the same thing; report it once.
+    const found = new Map<string, RuleViolation>();
     for (const rule of [...(getSlot(catalog.rules, entry.slot).rules ?? []), ...(part.requires ?? [])]) {
       const violation = check(rule, seq, stepIndex, catalog);
-      if (violation) violations.push({ ...at, ...violation });
+      if (violation) found.set(JSON.stringify(violation), violation);
     }
+    for (const violation of found.values()) violations.push({ ...at, ...violation });
     const earlier = seq.slice(0, stepIndex);
     for (const rule of catalog.rules.global) {
       const duplicate =

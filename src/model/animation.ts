@@ -20,8 +20,8 @@ export interface AnimState {
   rate: 1 | -1;
   /** Set while stepping: play to this boundary, then pause. */
   stopAtMs: number | null;
-  /** Edits made while a transition was running, played in order. */
-  pending: SequenceEntry[][];
+  /** The newest sequence asked for while a transition was running; played next. */
+  pending: SequenceEntry[] | null;
   durationMs: number;
 }
 
@@ -48,7 +48,7 @@ const ease = (p: number) => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
 /** The assembly timeline of `sequence`, with the playhead at the end (everything mounted). */
-function settled(sequence: SequenceEntry[], durationMs: number, pending: SequenceEntry[][]): AnimState {
+function settled(sequence: SequenceEntry[], durationMs: number): AnimState {
   return {
     phase: "idle",
     current: sequence,
@@ -56,13 +56,13 @@ function settled(sequence: SequenceEntry[], durationMs: number, pending: Sequenc
     timeMs: sequence.length * durationMs,
     rate: 1,
     stopAtMs: null,
-    pending,
+    pending: null,
     durationMs,
   };
 }
 
 export function initAnim(sequence: SequenceEntry[], durationMs = 800): AnimState {
-  return settled(sequence, durationMs, []);
+  return settled(sequence, durationMs);
 }
 
 /**
@@ -107,17 +107,8 @@ function begin(state: AnimState, sequence: SequenceEntry[]): AnimState {
     from: presence.get(partKey(change.entry)) ?? 0,
   }));
 
-  if (steps.length === 0) return settled(sequence, state.durationMs, state.pending);
+  if (steps.length === 0) return settled(sequence, state.durationMs);
   return { ...state, phase: "transition", current: sequence, steps, timeMs: 0, rate: 1, stopAtMs: null };
-}
-
-function drain(state: AnimState): AnimState {
-  let next = state;
-  while (next.phase !== "transition" && next.pending.length) {
-    const [sequence, ...pending] = next.pending;
-    next = begin({ ...next, pending }, sequence!);
-  }
-  return next;
 }
 
 function tick(state: AnimState, dtMs: number): AnimState {
@@ -127,14 +118,17 @@ function tick(state: AnimState, dtMs: number): AnimState {
   const moved = state.timeMs + dtMs * state.rate;
   const reached = state.rate === 1 ? moved >= limit : moved <= limit;
   if (!reached) return { ...state, timeMs: moved };
-  if (state.phase === "transition") return drain(settled(state.current, state.durationMs, state.pending));
+  if (state.phase === "transition") {
+    const done = settled(state.current, state.durationMs);
+    return state.pending ? begin(done, state.pending) : done;
+  }
   return { ...state, timeMs: limit, phase: limit === total ? "idle" : "paused", rate: 1, stopAtMs: null };
 }
 
 export function animReducer(state: AnimState, event: AnimEvent): AnimState {
   if (event.type === "BUILD_CHANGED") {
     return state.phase === "transition"
-      ? { ...state, pending: [...state.pending, event.sequence] }
+      ? { ...state, pending: event.sequence }
       : begin(state, event.sequence);
   }
   if (event.type === "TICK") return tick(state, event.dtMs);

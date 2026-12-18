@@ -9,7 +9,7 @@ export type Category =
   | "crystal" | "crown" | "bezel" | "strap";
 
 export type MovementFunction =
-  | "automatic" | "hacking" | "handWind" | "date" | "day-date" | "gmt" | "openHeart" | "skeleton";
+  | "automatic" | "hacking" | "handWind" | "date" | "day-date" | "gmt" | "24h" | "openHeart" | "skeleton";
 
 // --- Catalogue ---------------------------------------------------------------
 
@@ -26,6 +26,9 @@ export interface Placeholder {
 export interface Part extends Placeholder {
   id: string;
   name: string;
+  nameSv?: string;
+  /** Parts sold together, e.g. a hand set. */
+  set?: string;
   category: Category;
   dimensions: Record<string, number>;
   attachPoints: AttachPoint[];

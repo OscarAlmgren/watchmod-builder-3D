@@ -71,9 +71,10 @@ describe("transitions", () => {
     expect(run(state, { type: "SEEK", timeMs: 0 })).toBe(state);
   });
 
-  it("queues edits made during a transition", () => {
+  it("plays the newest edit made during a transition next", () => {
     let state = run(start(), swap, { type: "BUILD_CHANGED", sequence: a });
-    expect(state.pending).toHaveLength(1);
+    state = run(state, { type: "BUILD_CHANGED", sequence: b }, { type: "BUILD_CHANGED", sequence: a });
+    expect(state.pending).toBe(a);
     state = run(state, tick(200));
     expect(state.phase).toBe("transition");
     expect(state.steps.map((s) => `${s.kind} ${s.entry.partId}`)).toEqual(["exit nh36", "enter nh35"]);

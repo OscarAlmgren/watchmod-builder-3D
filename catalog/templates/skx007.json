@@ -1,0 +1,202 @@
+{
+  "id": "skx007",
+  "name": "Seiko SKX007",
+  "referenceMovement": "7S26",
+  "metadata": {
+    "lugWidthMm": 22
+  },
+  "placeholder": true,
+  "placeholderFields": [
+    "case.thicknessMm",
+    "case.lugToLugMm",
+    "bezel.geometry",
+    "dial.dimensions",
+    "hands.geometry",
+    "luminous"
+  ],
+  "build": {
+    "schema": "watchmod.build",
+    "version": 1,
+    "mode": "template",
+    "templateId": "skx007",
+    "sequence": [
+      {
+        "uid": "e1",
+        "partId": "case-skx007",
+        "slot": "case"
+      },
+      {
+        "uid": "e2",
+        "partId": "mov-nh35",
+        "slot": "movement"
+      },
+      {
+        "uid": "e3",
+        "partId": "dial-skx007",
+        "slot": "dial"
+      },
+      {
+        "uid": "e4",
+        "partId": "chapter-black",
+        "slot": "chapterRing"
+      },
+      {
+        "uid": "e5",
+        "partId": "hand-diver-hour",
+        "slot": "hourHand"
+      },
+      {
+        "uid": "e6",
+        "partId": "hand-diver-minute",
+        "slot": "minuteHand"
+      },
+      {
+        "uid": "e7",
+        "partId": "hand-diver-second",
+        "slot": "secondHand"
+      },
+      {
+        "uid": "e8",
+        "partId": "crystal-flat-hardlex",
+        "slot": "crystal"
+      },
+      {
+        "uid": "e9",
+        "partId": "crown-diver",
+        "slot": "crown"
+      },
+      {
+        "uid": "e10",
+        "partId": "bezel-dive",
+        "slot": "bezel"
+      },
+      {
+        "uid": "e11",
+        "partId": "strap-rubber-22",
+        "slot": "strap"
+      }
+    ],
+    "customisation": {
+      "luminous": "lightGreen",
+      "dial": {
+        "fill": {
+          "type": "solid",
+          "colour": "#101215"
+        },
+        "texture": "smooth"
+      },
+      "indices": {
+        "defaults": {
+          "shape": "applied",
+          "colour": "#cfd3d8",
+          "heightMm": 0.5,
+          "lume": true
+        },
+        "items": [
+          {
+            "id": "i1",
+            "position": {
+              "kind": "clock",
+              "hour": 1
+            }
+          },
+          {
+            "id": "i2",
+            "position": {
+              "kind": "clock",
+              "hour": 2
+            }
+          },
+          {
+            "id": "i4",
+            "position": {
+              "kind": "clock",
+              "hour": 4
+            }
+          },
+          {
+            "id": "i5",
+            "position": {
+              "kind": "clock",
+              "hour": 5
+            }
+          },
+          {
+            "id": "i6",
+            "position": {
+              "kind": "clock",
+              "hour": 6
+            },
+            "shape": "baton"
+          },
+          {
+            "id": "i7",
+            "position": {
+              "kind": "clock",
+              "hour": 7
+            }
+          },
+          {
+            "id": "i8",
+            "position": {
+              "kind": "clock",
+              "hour": 8
+            }
+          },
+          {
+            "id": "i9",
+            "position": {
+              "kind": "clock",
+              "hour": 9
+            },
+            "shape": "baton"
+          },
+          {
+            "id": "i10",
+            "position": {
+              "kind": "clock",
+              "hour": 10
+            }
+          },
+          {
+            "id": "i11",
+            "position": {
+              "kind": "clock",
+              "hour": 11
+            }
+          },
+          {
+            "id": "i12",
+            "position": {
+              "kind": "clock",
+              "hour": 12
+            },
+            "shape": "baton"
+          }
+        ]
+      },
+      "texts": [
+        {
+          "id": "t1",
+          "content": "AUTOMATIC",
+          "fontFamily": "Inter",
+          "sizeMm": 1.2,
+          "colour": "#ffffff",
+          "xMm": 0,
+          "yMm": 5,
+          "rotationDeg": 0
+        },
+        {
+          "id": "t2",
+          "content": "DIVER'S 200m",
+          "fontFamily": "Inter",
+          "sizeMm": 1.1,
+          "colour": "#ffffff",
+          "xMm": 0,
+          "yMm": -5.5,
+          "rotationDeg": 0
+        }
+      ]
+    }
+  }
+}

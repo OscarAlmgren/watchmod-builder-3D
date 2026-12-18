@@ -65,7 +65,7 @@ describe("store", () => {
     expect(store.getState().anim.steps.map((s) => s.kind)).toEqual(["exit"]);
     store.redo();
     expect(store.getState().history.present.sequence).toHaveLength(1);
-    expect(store.getState().anim.pending).toHaveLength(1);
+    expect(store.getState().anim.pending).toHaveLength(1); // the redone case
   });
 
   it("coalesces a slider drag into one undo step", () => {

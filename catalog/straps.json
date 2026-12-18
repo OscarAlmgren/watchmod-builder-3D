@@ -1,0 +1,516 @@
+[
+  {
+    "id": "strap-rubber-19",
+    "name": "Rubber strap 19 mm",
+    "nameSv": "Gummiband 19 mm",
+    "material": "rubber",
+    "lugWidthMm": 19,
+    "lengthMm": 200,
+    "dimensions": {
+      "widthMm": 19,
+      "thicknessMm": 2.4
+    },
+    "defaultColour": "#121315",
+    "attachPoints": [
+      {
+        "id": "lug12",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "lug6",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "geometry": {
+      "recipe": "strap",
+      "params": {
+        "type": "rubber"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions.thicknessMm",
+      "lengthMm"
+    ]
+  },
+  {
+    "id": "strap-rubber-20",
+    "name": "Rubber strap 20 mm",
+    "nameSv": "Gummiband 20 mm",
+    "material": "rubber",
+    "lugWidthMm": 20,
+    "lengthMm": 200,
+    "dimensions": {
+      "widthMm": 20,
+      "thicknessMm": 2.4
+    },
+    "defaultColour": "#121315",
+    "attachPoints": [
+      {
+        "id": "lug12",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "lug6",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "geometry": {
+      "recipe": "strap",
+      "params": {
+        "type": "rubber"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions.thicknessMm",
+      "lengthMm"
+    ]
+  },
+  {
+    "id": "strap-rubber-22",
+    "name": "Rubber strap 22 mm",
+    "nameSv": "Gummiband 22 mm",
+    "material": "rubber",
+    "lugWidthMm": 22,
+    "lengthMm": 200,
+    "dimensions": {
+      "widthMm": 22,
+      "thicknessMm": 2.4
+    },
+    "defaultColour": "#121315",
+    "attachPoints": [
+      {
+        "id": "lug12",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "lug6",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "geometry": {
+      "recipe": "strap",
+      "params": {
+        "type": "rubber"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions.thicknessMm",
+      "lengthMm"
+    ]
+  },
+  {
+    "id": "strap-nylon-19",
+    "name": "Nylon strap, metal keepers 19 mm",
+    "nameSv": "Nylonband, metallhållare 19 mm",
+    "material": "nylon",
+    "lugWidthMm": 19,
+    "lengthMm": 205,
+    "dimensions": {
+      "widthMm": 19,
+      "thicknessMm": 2.4
+    },
+    "defaultColour": "#70757c",
+    "attachPoints": [
+      {
+        "id": "lug12",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "lug6",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "geometry": {
+      "recipe": "strap",
+      "params": {
+        "type": "nylon"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions.thicknessMm",
+      "lengthMm"
+    ]
+  },
+  {
+    "id": "strap-nylon-20",
+    "name": "Nylon strap, metal keepers 20 mm",
+    "nameSv": "Nylonband, metallhållare 20 mm",
+    "material": "nylon",
+    "lugWidthMm": 20,
+    "lengthMm": 205,
+    "dimensions": {
+      "widthMm": 20,
+      "thicknessMm": 2.4
+    },
+    "defaultColour": "#70757c",
+    "attachPoints": [
+      {
+        "id": "lug12",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "lug6",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "geometry": {
+      "recipe": "strap",
+      "params": {
+        "type": "nylon"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions.thicknessMm",
+      "lengthMm"
+    ]
+  },
+  {
+    "id": "strap-nylon-22",
+    "name": "Nylon strap, metal keepers 22 mm",
+    "nameSv": "Nylonband, metallhållare 22 mm",
+    "material": "nylon",
+    "lugWidthMm": 22,
+    "lengthMm": 205,
+    "dimensions": {
+      "widthMm": 22,
+      "thicknessMm": 2.4
+    },
+    "defaultColour": "#70757c",
+    "attachPoints": [
+      {
+        "id": "lug12",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "lug6",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "geometry": {
+      "recipe": "strap",
+      "params": {
+        "type": "nylon"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions.thicknessMm",
+      "lengthMm"
+    ]
+  },
+  {
+    "id": "strap-croc-19",
+    "name": "Croc-embossed leather strap 19 mm",
+    "nameSv": "Läderband, krokodilmönster 19 mm",
+    "material": "leather",
+    "lugWidthMm": 19,
+    "perimeterMm": 195,
+    "dimensions": {
+      "widthMm": 19,
+      "thicknessMm": 2.4
+    },
+    "defaultColour": "#111012",
+    "attachPoints": [
+      {
+        "id": "lug12",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "lug6",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "stitchable": true,
+    "geometry": {
+      "recipe": "strap",
+      "params": {
+        "type": "leather"
+      }
+    }
+  },
+  {
+    "id": "strap-croc-20",
+    "name": "Croc-embossed leather strap 20 mm",
+    "nameSv": "Läderband, krokodilmönster 20 mm",
+    "material": "leather",
+    "lugWidthMm": 20,
+    "perimeterMm": 195,
+    "dimensions": {
+      "widthMm": 20,
+      "thicknessMm": 2.4
+    },
+    "defaultColour": "#111012",
+    "attachPoints": [
+      {
+        "id": "lug12",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "lug6",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "stitchable": true,
+    "geometry": {
+      "recipe": "strap",
+      "params": {
+        "type": "leather"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions.thicknessMm",
+      "perimeterMm"
+    ]
+  },
+  {
+    "id": "strap-croc-22",
+    "name": "Croc-embossed leather strap 22 mm",
+    "nameSv": "Läderband, krokodilmönster 22 mm",
+    "material": "leather",
+    "lugWidthMm": 22,
+    "perimeterMm": 195,
+    "dimensions": {
+      "widthMm": 22,
+      "thicknessMm": 2.4
+    },
+    "defaultColour": "#111012",
+    "attachPoints": [
+      {
+        "id": "lug12",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "lug6",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "stitchable": true,
+    "geometry": {
+      "recipe": "strap",
+      "params": {
+        "type": "leather"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions.thicknessMm",
+      "perimeterMm"
+    ]
+  },
+  {
+    "id": "strap-bracelet-19",
+    "name": "Steel bracelet 19 mm",
+    "nameSv": "Stållänk 19 mm",
+    "material": "steel",
+    "lugWidthMm": 19,
+    "lengthMm": 200,
+    "dimensions": {
+      "widthMm": 19,
+      "thicknessMm": 3
+    },
+    "defaultColour": "#bfc3ca",
+    "attachPoints": [
+      {
+        "id": "lug12",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "lug6",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "geometry": {
+      "recipe": "strap",
+      "params": {
+        "type": "bracelet"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions.thicknessMm",
+      "lengthMm"
+    ]
+  },
+  {
+    "id": "strap-bracelet-20",
+    "name": "Steel bracelet 20 mm",
+    "nameSv": "Stållänk 20 mm",
+    "material": "steel",
+    "lugWidthMm": 20,
+    "lengthMm": 200,
+    "dimensions": {
+      "widthMm": 20,
+      "thicknessMm": 3
+    },
+    "defaultColour": "#bfc3ca",
+    "attachPoints": [
+      {
+        "id": "lug12",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "lug6",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "geometry": {
+      "recipe": "strap",
+      "params": {
+        "type": "bracelet"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions.thicknessMm",
+      "lengthMm"
+    ]
+  },
+  {
+    "id": "strap-bracelet-22",
+    "name": "Steel bracelet 22 mm",
+    "nameSv": "Stållänk 22 mm",
+    "material": "steel",
+    "lugWidthMm": 22,
+    "lengthMm": 200,
+    "dimensions": {
+      "widthMm": 22,
+      "thicknessMm": 3
+    },
+    "defaultColour": "#bfc3ca",
+    "attachPoints": [
+      {
+        "id": "lug12",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "lug6",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "geometry": {
+      "recipe": "strap",
+      "params": {
+        "type": "bracelet"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions.thicknessMm",
+      "lengthMm"
+    ]
+  }
+]

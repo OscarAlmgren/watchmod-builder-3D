@@ -1,0 +1,2034 @@
+[
+  {
+    "category": "case",
+    "defaultColour": "#c4c8ce",
+    "requires": [],
+    "id": "case-skx007",
+    "name": "Diver case 42.5 mm",
+    "nameSv": "Dykarboett 42,5 mm",
+    "dimensions": {
+      "diameterMm": 42.5,
+      "thicknessMm": 13.3,
+      "lugToLugMm": 46
+    },
+    "lugWidthMm": 22,
+    "material": "steel",
+    "attachPoints": [
+      {
+        "id": "case",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "movement",
+        "position": [
+          0,
+          0,
+          -5.45
+        ]
+      },
+      {
+        "id": "dial",
+        "position": [
+          0,
+          0,
+          -0.13
+        ]
+      },
+      {
+        "id": "chapterRing",
+        "position": [
+          0,
+          0,
+          0.27
+        ]
+      },
+      {
+        "id": "hourHand",
+        "position": [
+          0,
+          0,
+          1.97
+        ]
+      },
+      {
+        "id": "minuteHand",
+        "position": [
+          0,
+          0,
+          2.32
+        ]
+      },
+      {
+        "id": "secondHand",
+        "position": [
+          0,
+          0,
+          2.67
+        ]
+      },
+      {
+        "id": "crystal",
+        "position": [
+          0,
+          0,
+          3.27
+        ]
+      },
+      {
+        "id": "bezel",
+        "position": [
+          0,
+          0,
+          3.27
+        ]
+      },
+      {
+        "id": "crown",
+        "position": [
+          18.19,
+          -10.5,
+          -2.75
+        ]
+      },
+      {
+        "id": "strap",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "lug12",
+        "position": [
+          0,
+          21,
+          -2.45
+        ]
+      },
+      {
+        "id": "lug6",
+        "position": [
+          0,
+          -21,
+          -2.45
+        ]
+      }
+    ],
+    "geometry": {
+      "recipe": "case",
+      "params": {
+        "shape": "round",
+        "boreDiameterMm": 31.6
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions.thicknessMm",
+      "dimensions.lugToLugMm",
+      "geometry"
+    ]
+  },
+  {
+    "category": "case",
+    "defaultColour": "#c4c8ce",
+    "requires": [],
+    "id": "case-sbgw231",
+    "name": "Dress case 37.3 mm",
+    "nameSv": "Klassisk boett 37,3 mm",
+    "dimensions": {
+      "diameterMm": 37.3,
+      "thicknessMm": 11.7,
+      "lugToLugMm": 44.3
+    },
+    "lugWidthMm": 19,
+    "material": "steel",
+    "attachPoints": [
+      {
+        "id": "case",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "movement",
+        "position": [
+          0,
+          0,
+          -4.65
+        ]
+      },
+      {
+        "id": "dial",
+        "position": [
+          0,
+          0,
+          0.67
+        ]
+      },
+      {
+        "id": "chapterRing",
+        "position": [
+          0,
+          0,
+          1.07
+        ]
+      },
+      {
+        "id": "hourHand",
+        "position": [
+          0,
+          0,
+          2.77
+        ]
+      },
+      {
+        "id": "minuteHand",
+        "position": [
+          0,
+          0,
+          3.12
+        ]
+      },
+      {
+        "id": "secondHand",
+        "position": [
+          0,
+          0,
+          3.47
+        ]
+      },
+      {
+        "id": "crystal",
+        "position": [
+          0,
+          0,
+          4.07
+        ]
+      },
+      {
+        "id": "bezel",
+        "position": [
+          0,
+          0,
+          4.07
+        ]
+      },
+      {
+        "id": "crown",
+        "position": [
+          18.65,
+          0,
+          -1.95
+        ]
+      },
+      {
+        "id": "strap",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "lug12",
+        "position": [
+          0,
+          20.15,
+          -1.65
+        ]
+      },
+      {
+        "id": "lug6",
+        "position": [
+          0,
+          -20.15,
+          -1.65
+        ]
+      }
+    ],
+    "geometry": {
+      "recipe": "case",
+      "params": {
+        "shape": "round",
+        "boreDiameterMm": 31.6,
+        "rim": true,
+        "caseback": "six-screw"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "geometry"
+    ]
+  },
+  {
+    "category": "case",
+    "defaultColour": "#c4c8ce",
+    "requires": [],
+    "id": "case-srpg31",
+    "name": "Field case 39.4 mm",
+    "nameSv": "Fältboett 39,4 mm",
+    "dimensions": {
+      "diameterMm": 39.4,
+      "thicknessMm": 13.2,
+      "lugToLugMm": 48.1
+    },
+    "lugWidthMm": 20,
+    "material": "steel",
+    "attachPoints": [
+      {
+        "id": "case",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "movement",
+        "position": [
+          0,
+          0,
+          -5.4
+        ]
+      },
+      {
+        "id": "dial",
+        "position": [
+          0,
+          0,
+          -0.08
+        ]
+      },
+      {
+        "id": "chapterRing",
+        "position": [
+          0,
+          0,
+          0.32
+        ]
+      },
+      {
+        "id": "hourHand",
+        "position": [
+          0,
+          0,
+          2.02
+        ]
+      },
+      {
+        "id": "minuteHand",
+        "position": [
+          0,
+          0,
+          2.37
+        ]
+      },
+      {
+        "id": "secondHand",
+        "position": [
+          0,
+          0,
+          2.72
+        ]
+      },
+      {
+        "id": "crystal",
+        "position": [
+          0,
+          0,
+          3.32
+        ]
+      },
+      {
+        "id": "bezel",
+        "position": [
+          0,
+          0,
+          3.32
+        ]
+      },
+      {
+        "id": "crown",
+        "position": [
+          19.7,
+          0,
+          -2.7
+        ]
+      },
+      {
+        "id": "strap",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "lug12",
+        "position": [
+          0,
+          22.05,
+          -2.4
+        ]
+      },
+      {
+        "id": "lug6",
+        "position": [
+          0,
+          -22.05,
+          -2.4
+        ]
+      }
+    ],
+    "geometry": {
+      "recipe": "case",
+      "params": {
+        "shape": "round",
+        "boreDiameterMm": 32.2
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "geometry"
+    ]
+  },
+  {
+    "category": "case",
+    "defaultColour": "#c4c8ce",
+    "requires": [],
+    "id": "case-p1-retro",
+    "name": "P1 Retro square case",
+    "nameSv": "P1 Retro fyrkantig boett",
+    "dimensions": {
+      "widthMm": 47.6,
+      "heightMm": 47,
+      "thicknessMm": 13,
+      "lugToLugMm": 52
+    },
+    "lugWidthMm": 22,
+    "material": "steel",
+    "attachPoints": [
+      {
+        "id": "case",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "movement",
+        "position": [
+          0,
+          0,
+          -5.3
+        ]
+      },
+      {
+        "id": "dial",
+        "position": [
+          0,
+          0,
+          0.02
+        ]
+      },
+      {
+        "id": "chapterRing",
+        "position": [
+          0,
+          0,
+          0.42
+        ]
+      },
+      {
+        "id": "hourHand",
+        "position": [
+          0,
+          0,
+          2.12
+        ]
+      },
+      {
+        "id": "minuteHand",
+        "position": [
+          0,
+          0,
+          2.47
+        ]
+      },
+      {
+        "id": "secondHand",
+        "position": [
+          0,
+          0,
+          2.82
+        ]
+      },
+      {
+        "id": "crystal",
+        "position": [
+          0,
+          0,
+          3.42
+        ]
+      },
+      {
+        "id": "bezel",
+        "position": [
+          0,
+          0,
+          3.42
+        ]
+      },
+      {
+        "id": "crown",
+        "position": [
+          23.8,
+          0,
+          -2.6
+        ]
+      },
+      {
+        "id": "strap",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "lug12",
+        "position": [
+          0,
+          24,
+          -2.3
+        ]
+      },
+      {
+        "id": "lug6",
+        "position": [
+          0,
+          -24,
+          -2.3
+        ]
+      }
+    ],
+    "geometry": {
+      "recipe": "case",
+      "params": {
+        "shape": "square",
+        "boreDiameterMm": 33.6
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "lugWidthMm",
+      "geometry"
+    ]
+  },
+  {
+    "id": "dial-skx007",
+    "name": "Black diver dial, date",
+    "nameSv": "Svart dykartavla, datum",
+    "category": "dial",
+    "dimensions": {
+      "diameterMm": 28.5
+    },
+    "attachPoints": [
+      {
+        "id": "dial",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [
+      {
+        "type": "requiresFunction",
+        "slot": "movement",
+        "function": "date"
+      }
+    ],
+    "defaultColour": "#101215",
+    "geometry": {
+      "recipe": "dial",
+      "params": {
+        "shape": "round",
+        "dateWindow": "date"
+      }
+    },
+    "dialDefaults": {
+      "dial": {
+        "fill": {
+          "type": "solid",
+          "colour": "#101215"
+        },
+        "texture": "smooth"
+      },
+      "indices": {
+        "defaults": {
+          "shape": "applied",
+          "colour": "#cfd3d8",
+          "heightMm": 0.5,
+          "lume": true
+        },
+        "items": [
+          {
+            "id": "i1",
+            "position": {
+              "kind": "clock",
+              "hour": 1
+            }
+          },
+          {
+            "id": "i2",
+            "position": {
+              "kind": "clock",
+              "hour": 2
+            }
+          },
+          {
+            "id": "i4",
+            "position": {
+              "kind": "clock",
+              "hour": 4
+            }
+          },
+          {
+            "id": "i5",
+            "position": {
+              "kind": "clock",
+              "hour": 5
+            }
+          },
+          {
+            "id": "i6",
+            "position": {
+              "kind": "clock",
+              "hour": 6
+            },
+            "shape": "baton"
+          },
+          {
+            "id": "i7",
+            "position": {
+              "kind": "clock",
+              "hour": 7
+            }
+          },
+          {
+            "id": "i8",
+            "position": {
+              "kind": "clock",
+              "hour": 8
+            }
+          },
+          {
+            "id": "i9",
+            "position": {
+              "kind": "clock",
+              "hour": 9
+            },
+            "shape": "baton"
+          },
+          {
+            "id": "i10",
+            "position": {
+              "kind": "clock",
+              "hour": 10
+            }
+          },
+          {
+            "id": "i11",
+            "position": {
+              "kind": "clock",
+              "hour": 11
+            }
+          },
+          {
+            "id": "i12",
+            "position": {
+              "kind": "clock",
+              "hour": 12
+            },
+            "shape": "baton"
+          }
+        ]
+      },
+      "texts": [
+        {
+          "id": "t1",
+          "content": "AUTOMATIC",
+          "fontFamily": "Inter",
+          "sizeMm": 1.2,
+          "colour": "#ffffff",
+          "xMm": 0,
+          "yMm": 5,
+          "rotationDeg": 0
+        },
+        {
+          "id": "t2",
+          "content": "DIVER'S 200m",
+          "fontFamily": "Inter",
+          "sizeMm": 1.1,
+          "colour": "#ffffff",
+          "xMm": 0,
+          "yMm": -5.5,
+          "rotationDeg": 0
+        }
+      ]
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions"
+    ]
+  },
+  {
+    "id": "dial-sbgw231",
+    "name": "Ivory textured dial",
+    "nameSv": "Elfenbensvit strukturtavla",
+    "category": "dial",
+    "dimensions": {
+      "diameterMm": 31
+    },
+    "attachPoints": [
+      {
+        "id": "dial",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#ece3cc",
+    "geometry": {
+      "recipe": "dial",
+      "params": {
+        "shape": "round",
+        "dateWindow": "none"
+      }
+    },
+    "dialDefaults": {
+      "dial": {
+        "fill": {
+          "type": "solid",
+          "colour": "#ece3cc"
+        },
+        "texture": "grain"
+      },
+      "indices": {
+        "defaults": {
+          "shape": "baton",
+          "colour": "#c9ccd2",
+          "heightMm": 0.7,
+          "lume": false
+        },
+        "items": [
+          {
+            "id": "i1",
+            "position": {
+              "kind": "clock",
+              "hour": 1
+            }
+          },
+          {
+            "id": "i2",
+            "position": {
+              "kind": "clock",
+              "hour": 2
+            }
+          },
+          {
+            "id": "i3",
+            "position": {
+              "kind": "clock",
+              "hour": 3
+            }
+          },
+          {
+            "id": "i4",
+            "position": {
+              "kind": "clock",
+              "hour": 4
+            }
+          },
+          {
+            "id": "i5",
+            "position": {
+              "kind": "clock",
+              "hour": 5
+            }
+          },
+          {
+            "id": "i6",
+            "position": {
+              "kind": "clock",
+              "hour": 6
+            }
+          },
+          {
+            "id": "i7",
+            "position": {
+              "kind": "clock",
+              "hour": 7
+            }
+          },
+          {
+            "id": "i8",
+            "position": {
+              "kind": "clock",
+              "hour": 8
+            }
+          },
+          {
+            "id": "i9",
+            "position": {
+              "kind": "clock",
+              "hour": 9
+            }
+          },
+          {
+            "id": "i10",
+            "position": {
+              "kind": "clock",
+              "hour": 10
+            }
+          },
+          {
+            "id": "i11",
+            "position": {
+              "kind": "clock",
+              "hour": 11
+            }
+          },
+          {
+            "id": "i12",
+            "position": {
+              "kind": "clock",
+              "hour": 12
+            }
+          }
+        ]
+      },
+      "texts": [
+        {
+          "id": "t1",
+          "content": "AUTOMATIC",
+          "fontFamily": "Playfair Display",
+          "sizeMm": 1.2,
+          "colour": "#2b2b2b",
+          "xMm": 0,
+          "yMm": -6,
+          "rotationDeg": 0
+        }
+      ]
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions"
+    ]
+  },
+  {
+    "id": "dial-srpg31",
+    "name": "Slate field dial, day-date",
+    "nameSv": "Skiffergrå fälttavla, dag och datum",
+    "category": "dial",
+    "dimensions": {
+      "diameterMm": 29.5
+    },
+    "attachPoints": [
+      {
+        "id": "dial",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [
+      {
+        "type": "requiresFunction",
+        "slot": "movement",
+        "function": "day-date"
+      }
+    ],
+    "defaultColour": "#3a3f47",
+    "geometry": {
+      "recipe": "dial",
+      "params": {
+        "shape": "round",
+        "dateWindow": "day-date"
+      }
+    },
+    "dialDefaults": {
+      "dial": {
+        "fill": {
+          "type": "solid",
+          "colour": "#3a3f47"
+        },
+        "texture": "grain"
+      },
+      "indices": {
+        "defaults": {
+          "shape": "arabic",
+          "colour": "#e6e8ea",
+          "heightMm": 0.5,
+          "lume": true
+        },
+        "items": [
+          {
+            "id": "i1",
+            "position": {
+              "kind": "clock",
+              "hour": 1
+            }
+          },
+          {
+            "id": "i2",
+            "position": {
+              "kind": "clock",
+              "hour": 2
+            }
+          },
+          {
+            "id": "i4",
+            "position": {
+              "kind": "clock",
+              "hour": 4
+            }
+          },
+          {
+            "id": "i5",
+            "position": {
+              "kind": "clock",
+              "hour": 5
+            }
+          },
+          {
+            "id": "i6",
+            "position": {
+              "kind": "clock",
+              "hour": 6
+            }
+          },
+          {
+            "id": "i7",
+            "position": {
+              "kind": "clock",
+              "hour": 7
+            }
+          },
+          {
+            "id": "i8",
+            "position": {
+              "kind": "clock",
+              "hour": 8
+            }
+          },
+          {
+            "id": "i9",
+            "position": {
+              "kind": "clock",
+              "hour": 9
+            }
+          },
+          {
+            "id": "i10",
+            "position": {
+              "kind": "clock",
+              "hour": 10
+            }
+          },
+          {
+            "id": "i11",
+            "position": {
+              "kind": "clock",
+              "hour": 11
+            }
+          },
+          {
+            "id": "i12",
+            "position": {
+              "kind": "clock",
+              "hour": 12
+            }
+          }
+        ]
+      },
+      "texts": [
+        {
+          "id": "t1",
+          "content": "AUTOMATIC",
+          "fontFamily": "Oswald",
+          "sizeMm": 1.2,
+          "colour": "#ffffff",
+          "xMm": 0,
+          "yMm": -5,
+          "rotationDeg": 0
+        },
+        {
+          "id": "t2",
+          "content": "10 BAR",
+          "fontFamily": "Oswald",
+          "sizeMm": 1,
+          "colour": "#e8772e",
+          "xMm": 0,
+          "yMm": -6.8,
+          "rotationDeg": 0
+        }
+      ]
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions"
+    ]
+  },
+  {
+    "id": "dial-sunburst-blue",
+    "name": "Blue sunburst dial",
+    "nameSv": "Blå solstrålad tavla",
+    "category": "dial",
+    "dimensions": {
+      "diameterMm": 28.5
+    },
+    "attachPoints": [
+      {
+        "id": "dial",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#0f2a52",
+    "geometry": {
+      "recipe": "dial",
+      "params": {
+        "shape": "round",
+        "dateWindow": "none"
+      }
+    },
+    "dialDefaults": {
+      "dial": {
+        "fill": {
+          "type": "sunburst",
+          "centre": {
+            "x": 0,
+            "y": 0
+          },
+          "rays": 72,
+          "stops": [
+            {
+              "offset": 0,
+              "colour": "#0f2a52"
+            },
+            {
+              "offset": 1,
+              "colour": "#2b5fa8"
+            }
+          ]
+        },
+        "texture": "smooth"
+      },
+      "indices": {
+        "defaults": {
+          "shape": "baton",
+          "colour": "#e6e8ea",
+          "heightMm": 0.6,
+          "lume": true
+        },
+        "items": [
+          {
+            "id": "i1",
+            "position": {
+              "kind": "clock",
+              "hour": 1
+            }
+          },
+          {
+            "id": "i2",
+            "position": {
+              "kind": "clock",
+              "hour": 2
+            }
+          },
+          {
+            "id": "i3",
+            "position": {
+              "kind": "clock",
+              "hour": 3
+            }
+          },
+          {
+            "id": "i4",
+            "position": {
+              "kind": "clock",
+              "hour": 4
+            }
+          },
+          {
+            "id": "i5",
+            "position": {
+              "kind": "clock",
+              "hour": 5
+            }
+          },
+          {
+            "id": "i6",
+            "position": {
+              "kind": "clock",
+              "hour": 6
+            }
+          },
+          {
+            "id": "i7",
+            "position": {
+              "kind": "clock",
+              "hour": 7
+            }
+          },
+          {
+            "id": "i8",
+            "position": {
+              "kind": "clock",
+              "hour": 8
+            }
+          },
+          {
+            "id": "i9",
+            "position": {
+              "kind": "clock",
+              "hour": 9
+            }
+          },
+          {
+            "id": "i10",
+            "position": {
+              "kind": "clock",
+              "hour": 10
+            }
+          },
+          {
+            "id": "i11",
+            "position": {
+              "kind": "clock",
+              "hour": 11
+            }
+          },
+          {
+            "id": "i12",
+            "position": {
+              "kind": "clock",
+              "hour": 12
+            }
+          }
+        ]
+      },
+      "texts": [
+        {
+          "id": "t1",
+          "content": "AUTOMATIC",
+          "fontFamily": "Inter",
+          "sizeMm": 1.2,
+          "colour": "#ffffff",
+          "xMm": 0,
+          "yMm": -6,
+          "rotationDeg": 0
+        }
+      ]
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions"
+    ]
+  },
+  {
+    "id": "dial-p1-square",
+    "name": "Square ringed dial",
+    "nameSv": "Fyrkantig ringtavla",
+    "category": "dial",
+    "dimensions": {
+      "diameterMm": 32,
+      "widthMm": 32,
+      "heightMm": 32
+    },
+    "attachPoints": [
+      {
+        "id": "dial",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#1d1f22",
+    "geometry": {
+      "recipe": "dial",
+      "params": {
+        "shape": "square",
+        "dateWindow": "none"
+      }
+    },
+    "dialDefaults": {
+      "dial": {
+        "fill": {
+          "type": "concentric",
+          "centre": {
+            "x": 0,
+            "y": 0
+          },
+          "rings": 14,
+          "stops": [
+            {
+              "offset": 0,
+              "colour": "#1d1f22"
+            },
+            {
+              "offset": 1,
+              "colour": "#4a4d52"
+            }
+          ]
+        },
+        "texture": "smooth"
+      },
+      "indices": {
+        "defaults": {
+          "shape": "baton",
+          "colour": "#e8772e",
+          "heightMm": 0.8,
+          "lume": true
+        },
+        "items": [
+          {
+            "id": "i1",
+            "position": {
+              "kind": "clock",
+              "hour": 1
+            }
+          },
+          {
+            "id": "i2",
+            "position": {
+              "kind": "clock",
+              "hour": 2
+            }
+          },
+          {
+            "id": "i3",
+            "position": {
+              "kind": "clock",
+              "hour": 3
+            }
+          },
+          {
+            "id": "i4",
+            "position": {
+              "kind": "clock",
+              "hour": 4
+            }
+          },
+          {
+            "id": "i5",
+            "position": {
+              "kind": "clock",
+              "hour": 5
+            }
+          },
+          {
+            "id": "i6",
+            "position": {
+              "kind": "clock",
+              "hour": 6
+            }
+          },
+          {
+            "id": "i7",
+            "position": {
+              "kind": "clock",
+              "hour": 7
+            }
+          },
+          {
+            "id": "i8",
+            "position": {
+              "kind": "clock",
+              "hour": 8
+            }
+          },
+          {
+            "id": "i9",
+            "position": {
+              "kind": "clock",
+              "hour": 9
+            }
+          },
+          {
+            "id": "i10",
+            "position": {
+              "kind": "clock",
+              "hour": 10
+            }
+          },
+          {
+            "id": "i11",
+            "position": {
+              "kind": "clock",
+              "hour": 11
+            }
+          },
+          {
+            "id": "i12",
+            "position": {
+              "kind": "clock",
+              "hour": 12
+            }
+          }
+        ]
+      },
+      "texts": [
+        {
+          "id": "t1",
+          "content": "RETRO",
+          "fontFamily": "Oswald",
+          "sizeMm": 1.6,
+          "colour": "#ffffff",
+          "xMm": 0,
+          "yMm": -6,
+          "rotationDeg": 0
+        }
+      ]
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "geometry"
+    ]
+  },
+  {
+    "id": "chapter-black",
+    "name": "Black chapter ring",
+    "nameSv": "Svart rehautring",
+    "category": "chapterRing",
+    "dimensions": {
+      "outerDiameterMm": 31.6,
+      "innerDiameterMm": 28.5,
+      "heightMm": 1.6
+    },
+    "attachPoints": [
+      {
+        "id": "chapterRing",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#17191d",
+    "geometry": {
+      "recipe": "chapterRing",
+      "params": {}
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions"
+    ]
+  },
+  {
+    "id": "chapter-slate",
+    "name": "Slate chapter ring",
+    "nameSv": "Skiffergrå rehautring",
+    "category": "chapterRing",
+    "dimensions": {
+      "outerDiameterMm": 32.2,
+      "innerDiameterMm": 29.5,
+      "heightMm": 1.4
+    },
+    "attachPoints": [
+      {
+        "id": "chapterRing",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#3a3f47",
+    "geometry": {
+      "recipe": "chapterRing",
+      "params": {}
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions"
+    ]
+  },
+  {
+    "id": "chapter-steel",
+    "name": "Steel chapter ring",
+    "nameSv": "Rehautring i stål",
+    "category": "chapterRing",
+    "dimensions": {
+      "outerDiameterMm": 31.6,
+      "innerDiameterMm": 28.5,
+      "heightMm": 1.4
+    },
+    "attachPoints": [
+      {
+        "id": "chapterRing",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#b9bec6",
+    "geometry": {
+      "recipe": "chapterRing",
+      "params": {}
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions"
+    ]
+  },
+  {
+    "id": "hand-diver-hour",
+    "name": "Diver hour hand",
+    "nameSv": "Dykarvisare: timvisare",
+    "category": "hand.hour",
+    "dimensions": {
+      "lengthMm": 8.5,
+      "widthMm": 1.7
+    },
+    "attachPoints": [
+      {
+        "id": "hourHand",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#d9dce1",
+    "geometry": {
+      "recipe": "hand",
+      "params": {
+        "style": "arrow",
+        "lume": true
+      }
+    },
+    "set": "diver",
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "geometry"
+    ]
+  },
+  {
+    "id": "hand-diver-minute",
+    "name": "Diver minute hand",
+    "nameSv": "Dykarvisare: minutvisare",
+    "category": "hand.minute",
+    "dimensions": {
+      "lengthMm": 12.6,
+      "widthMm": 1.3
+    },
+    "attachPoints": [
+      {
+        "id": "minuteHand",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#d9dce1",
+    "geometry": {
+      "recipe": "hand",
+      "params": {
+        "style": "arrow",
+        "lume": true
+      }
+    },
+    "set": "diver",
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "geometry"
+    ]
+  },
+  {
+    "id": "hand-diver-second",
+    "name": "Diver second hand",
+    "nameSv": "Dykarvisare: sekundvisare",
+    "category": "hand.second",
+    "dimensions": {
+      "lengthMm": 13.4,
+      "widthMm": 0.35
+    },
+    "attachPoints": [
+      {
+        "id": "secondHand",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#d9dce1",
+    "geometry": {
+      "recipe": "hand",
+      "params": {
+        "style": "needle",
+        "lume": false
+      }
+    },
+    "set": "diver",
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "geometry"
+    ]
+  },
+  {
+    "id": "hand-dress-hour",
+    "name": "Dress hour hand",
+    "nameSv": "Dressvisare: timvisare",
+    "category": "hand.hour",
+    "dimensions": {
+      "lengthMm": 8.5,
+      "widthMm": 1.7
+    },
+    "attachPoints": [
+      {
+        "id": "hourHand",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#cfd3da",
+    "geometry": {
+      "recipe": "hand",
+      "params": {
+        "style": "dauphine",
+        "lume": false
+      }
+    },
+    "set": "dress",
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "geometry"
+    ]
+  },
+  {
+    "id": "hand-dress-minute",
+    "name": "Dress minute hand",
+    "nameSv": "Dressvisare: minutvisare",
+    "category": "hand.minute",
+    "dimensions": {
+      "lengthMm": 12.6,
+      "widthMm": 1.3
+    },
+    "attachPoints": [
+      {
+        "id": "minuteHand",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#cfd3da",
+    "geometry": {
+      "recipe": "hand",
+      "params": {
+        "style": "dauphine",
+        "lume": false
+      }
+    },
+    "set": "dress",
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "geometry"
+    ]
+  },
+  {
+    "id": "hand-dress-second",
+    "name": "Dress second hand",
+    "nameSv": "Dressvisare: sekundvisare",
+    "category": "hand.second",
+    "dimensions": {
+      "lengthMm": 13.4,
+      "widthMm": 0.35
+    },
+    "attachPoints": [
+      {
+        "id": "secondHand",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#cfd3da",
+    "geometry": {
+      "recipe": "hand",
+      "params": {
+        "style": "needle",
+        "lume": false
+      }
+    },
+    "set": "dress",
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "geometry"
+    ]
+  },
+  {
+    "id": "hand-field-hour",
+    "name": "Field hour hand",
+    "nameSv": "Fältvisare: timvisare",
+    "category": "hand.hour",
+    "dimensions": {
+      "lengthMm": 8.5,
+      "widthMm": 1.7
+    },
+    "attachPoints": [
+      {
+        "id": "hourHand",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#e6e8ea",
+    "geometry": {
+      "recipe": "hand",
+      "params": {
+        "style": "sword",
+        "lume": true
+      }
+    },
+    "set": "field",
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "geometry"
+    ]
+  },
+  {
+    "id": "hand-field-minute",
+    "name": "Field minute hand",
+    "nameSv": "Fältvisare: minutvisare",
+    "category": "hand.minute",
+    "dimensions": {
+      "lengthMm": 12.6,
+      "widthMm": 1.3
+    },
+    "attachPoints": [
+      {
+        "id": "minuteHand",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#e6e8ea",
+    "geometry": {
+      "recipe": "hand",
+      "params": {
+        "style": "sword",
+        "lume": true
+      }
+    },
+    "set": "field",
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "geometry"
+    ]
+  },
+  {
+    "id": "hand-field-second",
+    "name": "Field second hand",
+    "nameSv": "Fältvisare: sekundvisare",
+    "category": "hand.second",
+    "dimensions": {
+      "lengthMm": 13.4,
+      "widthMm": 0.35
+    },
+    "attachPoints": [
+      {
+        "id": "secondHand",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#e6e8ea",
+    "geometry": {
+      "recipe": "hand",
+      "params": {
+        "style": "needle",
+        "lume": false,
+        "tipColour": "#e8772e"
+      }
+    },
+    "set": "field",
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "geometry"
+    ]
+  },
+  {
+    "id": "crystal-flat-hardlex",
+    "name": "Flat Hardlex crystal",
+    "nameSv": "Plant Hardlex-glas",
+    "category": "crystal",
+    "dimensions": {
+      "diameterMm": 32,
+      "heightMm": 3.3
+    },
+    "attachPoints": [
+      {
+        "id": "crystal",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#dfefff",
+    "geometry": {
+      "recipe": "crystal",
+      "params": {
+        "style": "flat",
+        "shape": "round"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions"
+    ]
+  },
+  {
+    "id": "crystal-box-sapphire",
+    "name": "Box sapphire, inner AR coating",
+    "nameSv": "Boxformat safirglas, invändig AR",
+    "category": "crystal",
+    "dimensions": {
+      "diameterMm": 31.6,
+      "heightMm": 1.8
+    },
+    "attachPoints": [
+      {
+        "id": "crystal",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#dfe8ff",
+    "geometry": {
+      "recipe": "crystal",
+      "params": {
+        "style": "box",
+        "shape": "round"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions"
+    ]
+  },
+  {
+    "id": "crystal-curved-hardlex",
+    "name": "Curved Hardlex crystal",
+    "nameSv": "Välvt Hardlex-glas",
+    "category": "crystal",
+    "dimensions": {
+      "diameterMm": 32.6,
+      "heightMm": 3.3
+    },
+    "attachPoints": [
+      {
+        "id": "crystal",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#dfefff",
+    "geometry": {
+      "recipe": "crystal",
+      "params": {
+        "style": "curved",
+        "shape": "round"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions"
+    ]
+  },
+  {
+    "id": "crystal-square",
+    "name": "Square crystal",
+    "nameSv": "Fyrkantigt glas",
+    "category": "crystal",
+    "dimensions": {
+      "diameterMm": 33.6,
+      "widthMm": 33.6,
+      "heightMm": 33.6,
+      "thicknessMm": 3.1
+    },
+    "attachPoints": [
+      {
+        "id": "crystal",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#dfefff",
+    "geometry": {
+      "recipe": "crystal",
+      "params": {
+        "style": "flat",
+        "shape": "square"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "geometry"
+    ]
+  },
+  {
+    "id": "crown-diver",
+    "name": "Screw-down diver crown",
+    "nameSv": "Skruvad dykarkrona",
+    "category": "crown",
+    "dimensions": {
+      "diameterMm": 7,
+      "lengthMm": 3.6
+    },
+    "attachPoints": [
+      {
+        "id": "crown",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#c4c8ce",
+    "geometry": {
+      "recipe": "crown",
+      "params": {
+        "knurled": true
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions"
+    ]
+  },
+  {
+    "id": "crown-plain-dress",
+    "name": "Plain dress crown",
+    "nameSv": "Slät klassisk krona",
+    "category": "crown",
+    "dimensions": {
+      "diameterMm": 5.6,
+      "lengthMm": 2.8
+    },
+    "attachPoints": [
+      {
+        "id": "crown",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#cfd3da",
+    "geometry": {
+      "recipe": "crown",
+      "params": {
+        "knurled": false
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions"
+    ]
+  },
+  {
+    "id": "crown-plain-field",
+    "name": "Plain field crown",
+    "nameSv": "Slät fältkrona",
+    "category": "crown",
+    "dimensions": {
+      "diameterMm": 6,
+      "lengthMm": 3
+    },
+    "attachPoints": [
+      {
+        "id": "crown",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#c4c8ce",
+    "geometry": {
+      "recipe": "crown",
+      "params": {
+        "knurled": false
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions"
+    ]
+  },
+  {
+    "id": "bezel-dive",
+    "name": "Rotating dive bezel (one-way)",
+    "nameSv": "Roterande dykarbezel (enkelriktad)",
+    "category": "bezel",
+    "dimensions": {
+      "outerDiameterMm": 41.8,
+      "innerDiameterMm": 32,
+      "heightMm": 2.5
+    },
+    "attachPoints": [
+      {
+        "id": "bezel",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#141619",
+    "geometry": {
+      "recipe": "bezel",
+      "params": {
+        "style": "dive",
+        "rotation": "unidirectional"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "geometry"
+    ]
+  },
+  {
+    "id": "bezel-fixed",
+    "name": "Fixed polished bezel",
+    "nameSv": "Fast polerad bezel",
+    "category": "bezel",
+    "dimensions": {
+      "outerDiameterMm": 39,
+      "innerDiameterMm": 32.6,
+      "heightMm": 2.2
+    },
+    "attachPoints": [
+      {
+        "id": "bezel",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "requires": [],
+    "defaultColour": "#c4c8ce",
+    "geometry": {
+      "recipe": "bezel",
+      "params": {
+        "style": "plain",
+        "rotation": "none"
+      }
+    },
+    "placeholder": true,
+    "placeholderFields": [
+      "dimensions",
+      "geometry"
+    ]
+  }
+]
