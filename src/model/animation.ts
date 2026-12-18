@@ -14,7 +14,7 @@ export interface AnimState {
   phase: "idle" | "playing" | "paused" | "transition";
   /** The sequence the current timeline ends at. */
   current: SequenceEntry[];
-  /** One step per part that moves, played back to back, `durationMs` each. */
+  /** One step per part that moves. Playback runs them back to back; a transition overlaps them. */
   steps: Step[];
   timeMs: number;
   rate: 1 | -1;
@@ -42,7 +42,24 @@ export interface Pose {
   moving: "enter" | "exit" | null;
 }
 
-export const totalMs = (state: AnimState): number => state.steps.length * state.durationMs;
+/** A transition moves each part faster than playback does, and starts the next one early. */
+const TRANSITION = { move: 0.45, stagger: 0.08 }; // shares of `durationMs`
+
+/** When each step starts and how long it takes. A transition runs all exits, then all entries. */
+function spans({ phase, steps, durationMs }: AnimState): { start: number; length: number }[] {
+  if (phase !== "transition") return steps.map((_, i) => ({ start: i * durationMs, length: durationMs }));
+  const length = durationMs * TRANSITION.move;
+  const stagger = durationMs * TRANSITION.stagger;
+  const exits = steps.filter((s) => s.kind === "exit").length;
+  const entries = exits ? (exits - 1) * stagger + length : 0;
+  return steps.map((s, i) => ({ start: s.kind === "exit" ? i * stagger : entries + (i - exits) * stagger, length }));
+}
+
+export const totalMs = (state: AnimState): number =>
+  spans(state).reduce((end, s) => Math.max(end, s.start + s.length), 0);
+
+/** How many steps have started, for "step n of m". */
+export const stepNumber = (state: AnimState): number => spans(state).filter((s) => state.timeMs > s.start).length;
 
 const ease = (p: number) => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
@@ -72,12 +89,13 @@ export function initAnim(sequence: SequenceEntry[], durationMs = 800): AnimState
  */
 export function poses(state: AnimState): Pose[] {
   const stepIndex = new Map(state.steps.map((step, i) => [partKey(step.entry), i]));
+  const times = spans(state);
   const pose = (entry: SequenceEntry): Pose => {
     const key = partKey(entry);
     const i = stepIndex.get(key);
     if (i === undefined) return { key, entry, presence: 1, moving: null };
     const { kind, from } = state.steps[i]!;
-    const progress = clamp((state.timeMs - i * state.durationMs) / state.durationMs, 0, 1);
+    const progress = clamp((state.timeMs - times[i]!.start) / times[i]!.length, 0, 1);
     const presence = from + ((kind === "enter" ? 1 : 0) - from) * ease(progress);
     return { key, entry, presence, moving: progress > 0 && progress < 1 ? kind : null };
   };

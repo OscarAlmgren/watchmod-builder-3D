@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { animReducer, initAnim, poses, totalMs, type AnimEvent, type AnimState } from "../../src/model/animation";
+import { animReducer, initAnim, poses, stepNumber, totalMs, type AnimEvent, type AnimState } from "../../src/model/animation";
 import { seq } from "./fixture";
 
 const a = seq(["case", "case20"], ["movement", "nh35"], ["dial", "dial"]);
@@ -56,11 +56,20 @@ describe("transitions", () => {
     let state = run(start(), swap);
     expect(state.phase).toBe("transition");
     expect(presence(state)).toEqual({ case20: 1, nh36: 0, dial: 1, nh35: 1 });
-    state = run(state, tick(100));
+    state = run(state, tick(45));
     expect(presence(state)).toEqual({ case20: 1, nh36: 0, dial: 1, nh35: 0 });
-    state = run(state, tick(100));
+    state = run(state, tick(45));
     expect(state.phase).toBe("idle");
     expect(presence(state)).toEqual({ case20: 1, nh36: 1, dial: 1 });
+  });
+
+  it("overlaps parts, so a transition is much quicker than playback", () => {
+    const empty = run(initAnim(a, 800), { type: "BUILD_CHANGED", sequence: [] });
+    expect(totalMs(empty)).toBeCloseTo(2 * 64 + 360);
+    const mid = run(empty, tick(100));
+    expect(stepNumber(mid)).toBe(2);
+    expect(poses(mid).filter((p) => p.moving === "exit")).toHaveLength(2);
+    expect(run(empty, tick(500)).phase).toBe("idle");
   });
 
   it("ignores playback controls until done", () => {

@@ -1,5 +1,5 @@
 /** Page layout, header actions and playback. Talks to the model through the store only. */
-import { totalMs } from "../model/animation";
+import { stepNumber, totalMs } from "../model/animation";
 import type { Catalog } from "../model/catalog";
 import { validateSequence } from "../model/rules";
 import { fromJSON, toJSON } from "../model/serialise";
@@ -117,7 +117,13 @@ export function mountApp(
       icon("⏭", "stepForward", () => store.animate({ type: "STEP_FWD" })),
       icon("↻", "replay", () => store.animate({ type: "REPLAY" })),
     ];
+    const studio = button(t("studio"), () => {
+      viewer.setStudio(!viewer.isStudio());
+      localStorage.setItem("watchmod.studio", viewer.isStudio() ? "1" : "0");
+      drawPlayback();
+    }, { "data-k": "studio", class: "studio", title: t("studioHint") });
     bind(() => {
+      studio.setAttribute("aria-pressed", String(viewer.isStudio()));
       const { anim } = store.getState();
       const playing = anim.phase === "playing";
       play.textContent = playing ? "⏸" : "▶";
@@ -126,9 +132,9 @@ export function mountApp(
       scrubber.max = String(totalMs(anim));
       scrubber.value = String(anim.timeMs);
       for (const element of [...buttons, scrubber]) element.disabled = anim.phase === "transition";
-      count.textContent = t("stepOf", { n: Math.ceil(anim.timeMs / anim.durationMs), total: anim.steps.length });
+      count.textContent = t("stepOf", { n: stepNumber(anim), total: anim.steps.length });
     });
-    return [...buttons, scrubber, count, icon("⌖", "resetView", viewer.resetView)];
+    return [...buttons, scrubber, count, icon("⌖", "resetView", viewer.resetView), studio];
   });
 
   // --- Tabs / bottom sheet ---------------------------------------------------

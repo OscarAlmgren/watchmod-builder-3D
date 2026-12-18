@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry.js";
 import { Font } from "three/examples/jsm/loaders/FontLoader.js";
+import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { indexAngle, resolveIndex } from "../model/customisation";
 import type { Pick } from "../model/tree";
 import { LUMINOUS_COLOURS, type Customisation, type Part, type PartOptions, type SlotId } from "../model/types";
@@ -20,6 +21,8 @@ export interface BuildContext {
   /** The case the watch is laid out around. */
   layout: CaseInfo;
   customisation: Customisation;
+  /** Studio view: physical materials and crisp edges. */
+  studio?: boolean;
 }
 
 const font = new Font(digits as unknown as ConstructorParameters<typeof Font>[0]);
@@ -31,7 +34,14 @@ const rad = (deg: number) => (deg * Math.PI) / 180;
 type Finish = "metal" | "matte" | "lume" | "glass";
 
 function material(ctx: BuildContext, finish: Finish, colour: string, extra: { map?: string } = {}) {
-  return ctx.scope.get(`mat:${finish}:${colour}:${extra.map ?? ""}`, () => {
+  return ctx.scope.get(`mat:${finish}:${colour}:${extra.map ?? ""}:${ctx.studio}`, () => {
+    if (finish === "glass" && ctx.studio) {
+      // Black and additive: the glass adds its reflections and nothing else.
+      return new THREE.MeshPhysicalMaterial({
+        color: "#000000", transparent: true, blending: THREE.AdditiveBlending, roughness: 0.04, metalness: 0,
+        ior: 1.77, envMapIntensity: 0.5, depthWrite: false,
+      });
+    }
     if (finish === "glass") {
       return new THREE.MeshPhysicalMaterial({
         color: colour, transparent: true, opacity: 0.05, roughness: 0, metalness: 0,
@@ -40,10 +50,10 @@ function material(ctx: BuildContext, finish: Finish, colour: string, extra: { ma
     }
     return new THREE.MeshStandardMaterial({
       color: colour,
-      metalness: finish === "metal" ? 0.9 : 0,
-      roughness: finish === "metal" ? 0.42 : 0.75,
+      metalness: finish === "metal" ? (ctx.studio ? 1 : 0.9) : 0,
+      roughness: finish === "metal" ? (ctx.studio ? 0.24 : 0.42) : ctx.studio ? 0.55 : 0.75,
       emissive: finish === "lume" ? colour : "#000000",
-      emissiveIntensity: finish === "lume" ? 0.25 : 1,
+      emissiveIntensity: finish === "lume" ? (ctx.studio ? 0.06 : 0.25) : 1,
     });
   });
 }
@@ -66,9 +76,10 @@ function disc(ctx: BuildContext, r: number, h: number, segments = 72, open = fal
 
 /** Revolves (radius, z) points around the z axis. */
 function lathe(ctx: BuildContext, points: [number, number][]) {
-  return geometry(ctx, `lathe:${points.join(";")}`, () =>
-    new THREE.LatheGeometry(points.map(([r, z]) => new THREE.Vector2(r, z)), 96).rotateX(Math.PI / 2),
-  );
+  return geometry(ctx, `lathe:${points.join(";")}:${ctx.studio}`, () => {
+    const g = new THREE.LatheGeometry(points.map(([r, z]) => new THREE.Vector2(r, z)), 96).rotateX(Math.PI / 2);
+    return ctx.studio ? toCreasedNormals(g, Math.PI / 5) : g;
+  });
 }
 
 const box = (ctx: BuildContext, x: number, y: number, z: number) =>
@@ -252,7 +263,8 @@ function buildDial(part: Part, ctx: BuildContext): THREE.Object3D {
   });
   const key = JSON.stringify(face);
   const map = ctx.scope.get(`tex:dial:${key}`, () => dialTexture(face));
-  const faceMaterial = ctx.scope.get(`mat:dial:${key}`, () => new THREE.MeshStandardMaterial({ map, roughness: 0.85, metalness: 0 }));
+  const faceMaterial = ctx.scope.get(`mat:dial:${key}:${ctx.studio}`, () =>
+    new THREE.MeshStandardMaterial({ map, roughness: ctx.studio ? 0.5 : 0.85, metalness: 0 }));
 
   const base = new THREE.Group();
   base.add(mesh(extrude(ctx, `dialbase:${square}:${d}`, outline, 0.38), material(ctx, "metal", "#777b80")));
@@ -448,7 +460,8 @@ function buildBezel(part: Part, ctx: BuildContext): THREE.Object3D {
     group.add(instances(box(ctx, 0.7, 0.7, h * 0.6), metal, ridges));
     const insertColour = ctx.options.colour ? ctx.options.colour : "#ffffff";
     const map = ctx.scope.get("tex:bezel", bezelTexture);
-    const insertMaterial = ctx.scope.get(`mat:bezel:${insertColour}`, () => new THREE.MeshStandardMaterial({ map, color: insertColour, roughness: 0.65, metalness: 0 }));
+    const insertMaterial = ctx.scope.get(`mat:bezel:${insertColour}:${ctx.studio}`, () =>
+      new THREE.MeshStandardMaterial({ map, color: insertColour, roughness: ctx.studio ? 0.32 : 0.65, metalness: 0 }));
     const insert = geometry(ctx, `insert:${inner}:${outer}`, () => {
       const g = new THREE.RingGeometry(inner + 0.5, outer - 0.9, 96);
       const position = g.getAttribute("position");
@@ -547,7 +560,10 @@ function buildStrap(part: Part, ctx: BuildContext): THREE.Object3D {
       band.add(instances(box(ctx, width * 0.34, pitch * 0.92, thickness), material(ctx, "metal", "#e2e5ea"), centre));
       band.add(instances(box(ctx, width * 0.31, pitch * 0.92, thickness), surface, outer));
     } else {
-      band.add(mesh(geometry(ctx, `ribbon:${key}:${name}`, () => ribbon(info, length, width, thickness)), surface));
+      band.add(mesh(geometry(ctx, `ribbon:${key}:${name}:${ctx.studio}`, () => {
+        const g = ribbon(info, length, width, thickness);
+        return ctx.studio ? toCreasedNormals(g, Math.PI / 5) : g;
+      }), surface));
       if (type === "rubber") {
         for (const x of [-width * 0.22, width * 0.22]) {
           band.add(mesh(geometry(ctx, `rib:${key}:${name}:${x}`, () => ribbon(info, length * 0.92, 1.6, 0.6, x, thickness / 2)), surface));

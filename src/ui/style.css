@@ -66,6 +66,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .view canvas { position: absolute; inset: 0; touch-action: none; display: block; }
 .playback { display: flex; align-items: center; gap: 6px; padding: 8px; border-top: 1px solid var(--line); }
 .playback input { flex: 1; min-width: 60px; }
+.playback .studio[aria-pressed="true"] { border-color: #ff7a1a; background: #4a2f1a; }
 .playback output { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .problems { margin: 0; padding: 0 8px; color: var(--error); }
 .problems:not(:empty) { padding-bottom: 6px; }
@@ -118,6 +119,10 @@ input[type="number"] { width: 90px; }
   header button, header select { padding: 3px 7px; min-height: 30px; }
   header select[data-k="model"] { max-width: 150px; }
   .stage { flex: 1; min-height: 220px; order: 1; }
+  .playback { gap: 4px; padding: 6px; }
+  .playback button { padding: 4px 8px; }
+  .playback input { min-width: 24px; }
+  .playback output { font-size: 12px; }
   .tree { order: 2; border: 0; border-top: 1px solid var(--line); max-height: 30dvh; padding: 2px 8px; flex: none; }
   .sheet { order: 3; border: 0; border-top: 2px solid var(--line); border-radius: 12px 12px 0 0; background: var(--bg); flex: none; }
   .sheet.open { height: 45dvh; }

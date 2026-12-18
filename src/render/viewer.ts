@@ -13,6 +13,7 @@ import { caseInfo, type CaseInfo, type Vec3 } from "./layout";
 import { outline } from "./outlines";
 import { buildPart, disposeObject, type BuildContext } from "./parts";
 import { Scope } from "./resources";
+import { createStudio } from "./studio";
 
 interface Shown {
   object: THREE.Group;
@@ -32,7 +33,7 @@ const APPROACH: Record<SlotId, Vec3> = {
 const HOME = new THREE.Vector3(0, -68, 142);
 const DEFAULT_CASE = "case-srpg31";
 
-function stage(renderer: THREE.WebGLRenderer): { scene: THREE.Scene; dispose(): void } {
+function stage(renderer: THREE.WebGLRenderer) {
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   const room = new RoomEnvironment();
@@ -46,14 +47,17 @@ function stage(renderer: THREE.WebGLRenderer): { scene: THREE.Scene; dispose(): 
   const sun = new THREE.DirectionalLight("#ffffff", 0.9);
   sun.position.set(-30, 40, 80);
   scene.add(sun);
-  return { scene, dispose: () => environment.dispose() };
+  return { scene, sun, environment: environment.texture };
 }
 
 export function createViewer(host: HTMLElement, store: Store, catalog: Catalog, templates: Template[]) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   host.appendChild(renderer.domElement);
-  const { scene } = stage(renderer);
+  // Costs nothing until a light casts a shadow, which only the studio's key light does.
+  renderer.shadowMap.enabled = true;
+  const plain = stage(renderer);
+  const { scene } = plain;
   const camera = new THREE.PerspectiveCamera(30, 1, 1, 1000);
   camera.position.copy(HOME);
   const controls = new OrbitControls(camera, renderer.domElement);
@@ -72,15 +76,26 @@ export function createViewer(host: HTMLElement, store: Store, catalog: Catalog, 
   const edgeMaterial = new THREE.LineBasicMaterial({ color: "#ff7a1a" });
   let lastCase = DEFAULT_CASE;
 
-  const context = (entry: SequenceEntry, layout: CaseInfo, customisation: Customisation, scope: Scope): BuildContext => ({
-    scope, slot: entry.slot, options: entry.options ?? {}, layout, customisation,
+  const context = (
+    entry: SequenceEntry, layout: CaseInfo, customisation: Customisation, scope: Scope, studio = false,
+  ): BuildContext => ({
+    scope, slot: entry.slot, options: entry.options ?? {}, layout, customisation, studio,
   });
+  let studio: ReturnType<typeof createStudio> | null = null;
+  let studioOn = false;
 
   function make(entry: SequenceEntry, layout: CaseInfo, customisation: Customisation, signature: string): Shown {
     const part = getPart(catalog, entry.partId);
     const scope = new Scope();
     const own = entry.slot === "case" ? caseInfo(part) : layout;
-    const content = buildPart(part, context(entry, layout, customisation, scope), own);
+    const content = buildPart(part, context(entry, layout, customisation, scope, studioOn), own);
+    if (studioOn) {
+      content.traverse((child) => {
+        if (!(child instanceof THREE.Mesh) || child.userData.glass) return;
+        child.castShadow = !(child.material instanceof THREE.MeshBasicMaterial);
+        child.receiveShadow = true;
+      });
+    }
     const object = new THREE.Group();
     object.add(content);
     object.userData.slot = entry.slot;
@@ -185,7 +200,7 @@ export function createViewer(host: HTMLElement, store: Store, catalog: Catalog, 
       const current = committed.get(pose.key);
       const entry = current ?? pose.entry;
       const signature = JSON.stringify([
-        entry.partId, entry.options, layout.part.id,
+        entry.partId, entry.options, layout.part.id, studioOn,
         entry.slot === "dial" ? build.customisation : build.customisation.luminous,
       ]);
       let item = shown.get(pose.key);
@@ -218,7 +233,9 @@ export function createViewer(host: HTMLElement, store: Store, catalog: Catalog, 
       scene.add(line);
       outlines.set(slot.id, { line, signature });
     }
-    highlight(node);
+    // The studio view is for looking: no outlines or selection lines in the picture.
+    for (const { line } of outlines.values()) line.visible = !studioOn;
+    if (!studioOn) highlight(node);
   }
 
   // --- Picking ---------------------------------------------------------------
@@ -269,10 +286,12 @@ export function createViewer(host: HTMLElement, store: Store, catalog: Catalog, 
   }
 
   // --- Loop ------------------------------------------------------------------
+  const screenRatio = Math.min(window.devicePixelRatio, 2);
   const resize = new ResizeObserver(() => {
     const { clientWidth: w, clientHeight: h } = host;
     if (!w || !h) return;
     renderer.setSize(w, h);
+    studio?.setSize(w, h, screenRatio);
     camera.aspect = w / h;
     // Widen the view in narrow windows so the whole watch stays in frame.
     camera.fov = camera.aspect < 1 ? 30 / camera.aspect ** 0.8 : 30;
@@ -282,7 +301,26 @@ export function createViewer(host: HTMLElement, store: Store, catalog: Catalog, 
   resize.observe(host);
 
   let changed = true;
+  let movedAt = 0;
+  let settled = false;
   store.subscribe(() => (changed = true));
+
+  function setStudio(on: boolean) {
+    if (on === studioOn) return;
+    studioOn = on;
+    if (on && !studio) studio = createStudio(renderer, scene, camera);
+    if (!studio) return;
+    const size = renderer.getSize(new THREE.Vector2());
+    studio.setSize(size.x, size.y, screenRatio);
+    scene.environment = on ? studio.environment : plain.environment;
+    scene.environmentIntensity = on ? 1 : 0.45;
+    scene.background = on ? studio.background : null;
+    renderer.toneMappingExposure = on ? 1 : 0.85;
+    plain.sun.removeFromParent();
+    studio.key.removeFromParent();
+    scene.add(on ? studio.key : plain.sun);
+    changed = true;
+  }
   let last = performance.now();
   renderer.setAnimationLoop((now) => {
     const dtMs = Math.min(100, now - last);
@@ -296,21 +334,28 @@ export function createViewer(host: HTMLElement, store: Store, catalog: Catalog, 
     }
     if (dirty) {
       dirty = false;
-      renderer.render(scene, camera);
+      movedAt = now;
+      settled = false;
+      if (studioOn) studio!.render(false);
+      else renderer.render(scene, camera);
+    } else if (studioOn && !settled && now - movedAt > 120) {
+      // Nothing has moved for a moment: draw the full-quality picture once.
+      settled = true;
+      studio!.render(true);
     }
   });
 
   // --- Thumbnails ------------------------------------------------------------
   const cache = new Map<string, string>();
-  let studio: { renderer: THREE.WebGLRenderer; scene: THREE.Scene } | null = null;
+  let booth: { renderer: THREE.WebGLRenderer; scene: THREE.Scene } | null = null;
 
   function thumbnail(partId: string): string {
     const known = cache.get(partId);
     if (known) return known;
-    if (!studio) {
+    if (!booth) {
       const small = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
       small.setSize(128, 128);
-      studio = { renderer: small, scene: stage(small).scene };
+      booth = { renderer: small, scene: stage(small).scene };
     }
     const part = getPart(catalog, partId);
     const slot = catalog.rules.slots.find((s) => s.categories.includes(part.category))!.id;
@@ -323,7 +368,7 @@ export function createViewer(host: HTMLElement, store: Store, catalog: Catalog, 
     const customisation = { ...emptyBuild().customisation, ...part.dialDefaults };
     const scope = new Scope();
     const object = buildPart(part, context({ uid: "", partId, slot }, layout, customisation, scope), layout);
-    studio.scene.add(object);
+    booth.scene.add(object);
     const box = new THREE.Box3().setFromObject(object);
     const centre = box.getCenter(new THREE.Vector3());
     const reach = box.getSize(new THREE.Vector3()).length() / 2;
@@ -331,15 +376,15 @@ export function createViewer(host: HTMLElement, store: Store, catalog: Catalog, 
     const direction = new THREE.Vector3(0.25, -0.55, 0.8).normalize();
     view.position.copy(centre).addScaledVector(direction, reach * 3.4);
     view.lookAt(centre);
-    studio.renderer.render(studio.scene, view);
-    const url = studio.renderer.domElement.toDataURL();
+    booth.renderer.render(booth.scene, view);
+    const url = booth.renderer.domElement.toDataURL();
     disposeObject(object);
     scope.dispose();
     cache.set(partId, url);
     return url;
   }
 
-  return { canvas: renderer.domElement, thumbnail, resetView };
+  return { canvas: renderer.domElement, thumbnail, resetView, setStudio, isStudio: () => studioOn };
 }
 
 export type Viewer = ReturnType<typeof createViewer>;

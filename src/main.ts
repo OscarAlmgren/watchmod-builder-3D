@@ -28,6 +28,7 @@ async function start() {
   const viewHost = document.createElement("div");
   viewHost.className = "view";
   const viewer = createViewer(viewHost, store, catalog, templates);
+  viewer.setStudio(localStorage.getItem("watchmod.studio") === "1");
   mountApp(root, { store, catalog, templates, viewer }, viewHost);
 
   // Builds never leave the browser.

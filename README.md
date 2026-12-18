@@ -29,6 +29,8 @@ bun run preview    # serve the built dist/ locally
   the assembly and shows rule errors.
 - **3D view:** drag to rotate, click a part to select it. With the view focused: arrows rotate,
   `+`/`-` zoom, `0` resets.
+- **Studio:** a more realistic view with softbox reflections, shadows and contact shading. It hides
+  outlines and selection lines. It is real-time rendering of the same stylised models, not a photograph.
 - **Parts list:** arrows move, Enter selects, Left/Right fold.
 - *Exportera* / *Importera* save and load a build as JSON. The last build is kept in `localStorage`.
 
@@ -127,7 +129,8 @@ Behaviour:
 - Empty-slot outlines show when building from blank; in a template only for parts you have removed.
 - Exits play in reverse assembly order, then entries in assembly order. Changes made while parts are
   moving are not queued one by one: the newest state is animated next.
-- A whole-watch change takes about 0.8 s per part out plus 0.8 s per part in (up to about 18 s).
+- Assembly playback takes 0.8 s per part, as the spec says. A change (swap, reset, clear, undo) is
+  quicker than the spec's figure: parts take 0.36 s and overlap, about 2 s for a whole watch.
 - Index height is 0–1.5 mm. Text fit is estimated from size × length.
 
 Open items and unverified values:
