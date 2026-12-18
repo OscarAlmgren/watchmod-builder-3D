@@ -9,15 +9,17 @@ names identify which watches the templates are modelled on. All geometry is proc
 
 ## Setup
 
+Needs [Bun](https://bun.sh) 1.3 or later. Node is not needed: `bunfig.toml` makes Bun run the tools.
+
 ```sh
-npm install
-npm run dev        # local development server
-npm test           # unit tests
-npm run build      # type check and build to dist/
-npm run preview    # serve the built dist/ locally
+bun install
+bun run dev        # local development server
+bun run test       # unit tests
+bun run build      # type check and build to dist/
+bun run preview    # serve the built dist/ locally
 ```
 
-`VITE_BASE` sets the base path (default `/watchmod-builder-3D/`). `npm run preview` prints the URL.
+`VITE_BASE` sets the base path (default `/watchmod-builder-3D/`). `bun run preview` prints the URL.
 
 ## Using it
 
@@ -104,9 +106,11 @@ physical stack used by the parts list, and `group` folds slots together there.
 - Mark anything unconfirmed with `"placeholder": true` and `"placeholderFields"`.
 
 **Template:** add `catalog/templates/<id>.json` (copy an existing one) and import it in `src/data.ts`.
-Its dial look must equal that dial's `dialDefaults`. `npm test` checks all of this.
+Its dial look must equal that dial's `dialDefaults`. `bun run test` checks all of this.
 
 ## Assumptions
+
+Tooling: the spec names npm; this project uses Bun instead.
 
 Behaviour:
 
@@ -159,8 +163,8 @@ Movements (all 27.40 mm × 5.32 mm, automatic, hacking, hand-wind):
 
 1. In the repository: **Settings → Pages → Source: GitHub Actions**. A private repository needs a
    paid GitHub plan; on the free plan it must be public.
-2. Push to `main`. [.github/workflows/pages.yml](.github/workflows/pages.yml) runs `npm ci`,
-   `npm test`, `npm run build` and deploys `dist/`.
+2. Push to `main`. [.github/workflows/pages.yml](.github/workflows/pages.yml) installs with Bun, runs the
+   tests and the build, and deploys `dist/`.
 
 There are no routes, so no SPA fallback is needed.
 
