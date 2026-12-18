@@ -29,8 +29,8 @@ bun run preview    # serve the built dist/ locally
   the assembly and shows rule errors.
 - **3D view:** drag to rotate, click a part to select it. With the view focused: arrows rotate,
   `+`/`-` zoom, `0` resets.
-- **Studio:** a more realistic view with softbox reflections, shadows and contact shading. It hides
-  outlines and selection lines. It is real-time rendering of the same stylised models, not a photograph.
+- **Studio** (on by default): softbox reflections, shadows and contact shading; the button switches it
+  off. It is real-time rendering of the same stylised models, not a photograph.
 - **Parts list:** arrows move, Enter selects, Left/Right fold.
 - *Exportera* / *Importera* save and load a build as JSON. The last build is kept in `localStorage`.
 

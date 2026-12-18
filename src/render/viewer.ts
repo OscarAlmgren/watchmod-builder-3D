@@ -233,9 +233,7 @@ export function createViewer(host: HTMLElement, store: Store, catalog: Catalog, 
       scene.add(line);
       outlines.set(slot.id, { line, signature });
     }
-    // The studio view is for looking: no outlines or selection lines in the picture.
-    for (const { line } of outlines.values()) line.visible = !studioOn;
-    if (!studioOn) highlight(node);
+    highlight(node);
   }
 
   // --- Picking ---------------------------------------------------------------
