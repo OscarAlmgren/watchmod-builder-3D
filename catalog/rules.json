@@ -1,0 +1,52 @@
+{
+  "principle": "<PRINCIPLE NAME>",
+  "version": 1,
+  "defaultDurationMs": 800,
+  "slots": [
+    { "id": "case", "assemblyOrder": 10, "stackOrder": 1, "categories": ["case"] },
+    {
+      "id": "movement", "assemblyOrder": 20, "stackOrder": 3, "categories": ["movement"],
+      "rules": [{ "type": "requires", "slot": "case" }]
+    },
+    {
+      "id": "dial", "assemblyOrder": 30, "stackOrder": 4, "categories": ["dial"],
+      "rules": [{ "type": "requires", "slot": "movement" }]
+    },
+    {
+      "id": "chapterRing", "assemblyOrder": 40, "stackOrder": 5, "categories": ["chapterRing"],
+      "rules": [{ "type": "requires", "slot": "dial" }]
+    },
+    {
+      "id": "hourHand", "assemblyOrder": 50, "stackOrder": 6, "group": "hands", "categories": ["hand.hour"],
+      "rules": [{ "type": "requires", "slot": "dial" }, { "type": "after", "slot": "chapterRing" }]
+    },
+    {
+      "id": "minuteHand", "assemblyOrder": 51, "stackOrder": 7, "group": "hands", "categories": ["hand.minute"],
+      "rules": [{ "type": "requires", "slot": "hourHand" }]
+    },
+    {
+      "id": "secondHand", "assemblyOrder": 52, "stackOrder": 8, "group": "hands", "categories": ["hand.second"],
+      "rules": [{ "type": "requires", "slot": "minuteHand" }]
+    },
+    {
+      "id": "crystal", "assemblyOrder": 60, "stackOrder": 9, "categories": ["crystal"],
+      "rules": [{ "type": "requires", "slot": "minuteHand" }, { "type": "after", "slot": "secondHand" }]
+    },
+    {
+      "id": "crown", "assemblyOrder": 70, "stackOrder": 2, "categories": ["crown"],
+      "rules": [{ "type": "requires", "slot": "movement" }, { "type": "after", "slot": "crystal" }]
+    },
+    {
+      "id": "bezel", "assemblyOrder": 80, "stackOrder": 10, "categories": ["bezel"],
+      "rules": [{ "type": "requires", "slot": "crystal" }]
+    },
+    {
+      "id": "strap", "assemblyOrder": 90, "stackOrder": 0, "categories": ["strap"],
+      "rules": [
+        { "type": "requires", "slot": "case" },
+        { "type": "matchField", "field": "lugWidthMm", "slot": "case", "otherField": "lugWidthMm" }
+      ]
+    }
+  ],
+  "global": [{ "type": "uniquePart" }, { "type": "maxPerSlot", "max": 1 }]
+}
