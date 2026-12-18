@@ -41,6 +41,8 @@ export interface Part extends Placeholder {
   perimeterMm?: number;
   lengthMm?: number;
   stitchable?: boolean;
+  /** Dials only: the look this dial arrives with. Falls back to the default customisation. */
+  dialDefaults?: Pick<Customisation, "dial" | "indices" | "texts">;
 }
 
 // --- Rules -------------------------------------------------------------------

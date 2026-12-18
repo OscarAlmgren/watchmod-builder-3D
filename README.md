@@ -34,6 +34,10 @@ npm run typecheck
 - `requires` means "placed earlier in the sequence", not merely present.
 - Removing a part is always allowed; parts that depend on it are flagged inline.
 - Changes that would add a validation error are not committed.
+- Each dial brings its own colours, indices and texts (`dialDefaults` on the part). Changing the dial
+  replaces yours; undo restores them. The luminous colour is kept.
+- A part that would land out of order, e.g. one removed and added again, goes to its normal position.
+  Reordering by hand is still free, with errors shown inline.
 
 ## Changes from the plan
 
@@ -42,10 +46,3 @@ npm run typecheck
 - `rules.json` has no `required` or `outline` fields.
 - The animation machine diffs from what is visible on screen, so an edit during playback cannot make
   parts pop in.
-
-## Open questions
-
-1. Dial customisation belongs to the build and survives a dial swap. Should a dial part instead bring
-   its own colour, indices and texts?
-2. A removed part that is added again goes last in the sequence, so dependants stay flagged until
-   reordered. Is that wanted, or should it go back to its rule position?

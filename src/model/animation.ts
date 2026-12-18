@@ -65,7 +65,11 @@ export function initAnim(sequence: SequenceEntry[], durationMs = 800): AnimState
   return settled(sequence, durationMs, []);
 }
 
-/** Every part that exists on screen or in the current timeline. */
+/**
+ * Every part that exists on screen or in the current timeline.
+ * Renderer: take appearance from the committed build only while the pose's part is still in it, so
+ * that a dial on its way out keeps its own look.
+ */
 export function poses(state: AnimState): Pose[] {
   const stepIndex = new Map(state.steps.map((step, i) => [partKey(step.entry), i]));
   const pose = (entry: SequenceEntry): Pose => {

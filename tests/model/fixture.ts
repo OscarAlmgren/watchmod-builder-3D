@@ -24,6 +24,14 @@ export const catalog = createCatalog({
       dimensions: { diameterMm: 28 },
       requires: [{ type: "requiresFunction", slot: "movement", function: "day-date" }],
     }),
+    part("blueDial", "dial", {
+      dimensions: { diameterMm: 28 },
+      dialDefaults: {
+        dial: { fill: { type: "solid", colour: "#1b3a6b" }, texture: "grain" },
+        indices: { defaults: { shape: "arabic", colour: "#ffffff", heightMm: 0.6, lume: true }, items: [] },
+        texts: [],
+      },
+    }),
     part("chapter", "chapterRing"),
     part("hour", "hand.hour"),
     part("minute", "hand.minute"),
