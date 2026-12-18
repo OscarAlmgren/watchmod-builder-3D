@@ -1,4 +1,4 @@
-/** The Three.js scene: keeps meshes in step with the store, picks, highlights and makes thumbnails. */
+/** The Three.js scene: keeps meshes in step with the store, picks, marks the selection and makes thumbnails. */
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -67,7 +67,9 @@ export function createViewer(host: HTMLElement, store: Store, catalog: Catalog, 
 
   const shown = new Map<string, Shown>();
   const outlines = new Map<SlotId, { line: THREE.LineSegments; signature: string }>();
-  const tinted: { mesh: THREE.Mesh; original: THREE.Material | THREE.Material[] }[] = [];
+  const marked: THREE.LineSegments[] = [];
+  const edgeCache = new Map<THREE.BufferGeometry, THREE.EdgesGeometry>();
+  const edgeMaterial = new THREE.LineBasicMaterial({ color: "#ff7a1a" });
   let lastCase = DEFAULT_CASE;
 
   const context = (entry: SequenceEntry, layout: CaseInfo, customisation: Customisation, scope: Scope): BuildContext => ({
@@ -110,28 +112,43 @@ export function createViewer(host: HTMLElement, store: Store, catalog: Catalog, 
     item.object.position.set(x, y, z).addScaledVector(offset, away);
   }
 
-  function untint() {
-    for (const { mesh, original } of tinted.splice(0)) {
-      for (const m of [mesh.material].flat()) m.dispose();
-      mesh.material = original;
-    }
+  function unmark() {
+    for (const line of marked.splice(0)) line.removeFromParent();
   }
 
-  function tint(root: THREE.Object3D) {
+  function edgesOf(geometry: THREE.BufferGeometry): THREE.EdgesGeometry {
+    const cached = edgeCache.get(geometry);
+    if (cached) return cached;
+    const edges = new THREE.EdgesGeometry(geometry, 30);
+    edgeCache.set(geometry, edges);
+    const release = () => {
+      geometry.removeEventListener("dispose", release);
+      edgeCache.delete(geometry);
+      edges.dispose();
+    };
+    geometry.addEventListener("dispose", release);
+    return edges;
+  }
+
+  // Selection is drawn as edge lines: the part keeps its own colour, so colour edits stay true.
+  function mark(root: THREE.Object3D) {
+    const meshes: THREE.Mesh[] = [];
     root.traverse((child) => {
-      if (!(child instanceof THREE.Mesh)) return;
-      const original: THREE.Material | THREE.Material[] = child.material;
-      const clones = [original].flat().map((m) => {
-        const clone = m.clone();
-        if (clone instanceof THREE.MeshStandardMaterial) {
-          clone.emissive.set("#ff7a1a");
-          clone.emissiveIntensity = 0.55;
-        } else if (clone instanceof THREE.MeshBasicMaterial) clone.color.set("#ff9a3c");
-        return clone;
-      });
-      tinted.push({ mesh: child, original });
-      child.material = Array.isArray(original) ? clones : clones[0]!;
+      if (child instanceof THREE.Mesh) meshes.push(child);
     });
+    for (const mesh of meshes) {
+      const count = mesh instanceof THREE.InstancedMesh ? mesh.count : 1;
+      for (let i = 0; i < count; i++) {
+        const line = new THREE.LineSegments(edgesOf(mesh.geometry), edgeMaterial);
+        line.raycast = () => {}; // picking must hit the part itself
+        if (mesh instanceof THREE.InstancedMesh) {
+          mesh.getMatrixAt(i, line.matrix);
+          line.matrixAutoUpdate = false;
+        }
+        mesh.add(line);
+        marked.push(line);
+      }
+    }
   }
 
   function highlight(node: TreeNode | undefined) {
@@ -141,12 +158,12 @@ export function createViewer(host: HTMLElement, store: Store, catalog: Catalog, 
       if (node.targetId) {
         for (const child of item.content.children) {
           const pick = child.userData.pick as Pick | undefined;
-          if (pick && nodeIdForPick(pick) === node.id) tint(child);
+          if (pick && nodeIdForPick(pick) === node.id) mark(child);
         }
-      } else if (node.id === "dial:base") tint(item.content.children[0]!);
+      } else if (node.id === "dial:base") mark(item.content.children[0]!);
       else if (node.id === "dial:indices") {
-        for (const child of item.content.children) if ((child.userData.pick as Pick | undefined)?.indexId) tint(child);
-      } else tint(item.content);
+        for (const child of item.content.children) if ((child.userData.pick as Pick | undefined)?.indexId) mark(child);
+      } else mark(item.content);
     }
   }
 
@@ -156,7 +173,7 @@ export function createViewer(host: HTMLElement, store: Store, catalog: Catalog, 
     const committed = new Map(build.sequence.map((e) => [partKey(e), e]));
     lastCase = build.sequence.find((e) => e.slot === "case")?.partId ?? lastCase;
     const layout = caseInfo(getPart(catalog, lastCase));
-    untint();
+    unmark();
 
     const seen = new Set<string>();
     const occupied = new Set<SlotId>();
